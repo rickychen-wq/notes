@@ -13,6 +13,10 @@ async function start(){
   const week4=document.getElementById('week4Workspace'),canWeek4=isAdmin||session.contentAccess?.magWeek4===true;
   const extra=document.getElementById('mag1123Workspace'),canExtra=isAdmin||session.contentAccess?.mag1123===true;
   if(extra)extra.hidden=!canExtra;
+  const sixth=document.getElementById('bookL6Workspace'),canSixth=isAdmin||session.contentAccess?.bookL6===true;
+  const review=document.getElementById('book46Workspace'),canReview=isAdmin||session.contentAccess?.bookReview46===true;
+  if(sixth)sixth.hidden=!canSixth;
+  if(review)review.hidden=!canReview;
   const book=document.getElementById('bookL4Workspace'),canBook=isAdmin||session.contentAccess?.bookL4===true;
   const book5=document.getElementById('bookL5Workspace'),canBook5=isAdmin||session.contentAccess?.bookL5===true;
   if(book)book.hidden=!canBook;
@@ -22,7 +26,7 @@ async function start(){
   if(week4)week4.hidden=!canWeek4;
   if(workspace&&preparing){
     const canStudy=canUseSecondMidterm(session);
-    workspace.hidden=!canStudy;preparing.hidden=canStudy||canWeek||canWeek3||canWeek4||canExtra||canBook||canBook5;
+    workspace.hidden=!canStudy;preparing.hidden=canStudy||canWeek||canWeek3||canWeek4||canExtra||canSixth||canReview||canBook||canBook5;
     if(isAdmin){
       document.getElementById('previewStudent').onclick=function(){
         workspace.hidden=true;preparing.hidden=false;document.getElementById('studentPreviewNotice').hidden=false;
@@ -30,6 +34,8 @@ async function start(){
         if(week3)week3.hidden=true;
         if(week4)week4.hidden=true;
         if(extra)extra.hidden=true;
+        if(sixth)sixth.hidden=true;
+        if(review)review.hidden=true;
         if(book)book.hidden=true;
         if(book5)book5.hidden=true;
         document.getElementById('manageLink').hidden=true;
@@ -40,6 +46,8 @@ async function start(){
         if(week3)week3.hidden=!canWeek3;
         if(week4)week4.hidden=!canWeek4;
         if(extra)extra.hidden=!canExtra;
+        if(sixth)sixth.hidden=!canSixth;
+        if(review)review.hidden=!canReview;
         if(book)book.hidden=!canBook;
         if(book5)book5.hidden=!canBook5;
         document.getElementById('manageLink').hidden=false;
