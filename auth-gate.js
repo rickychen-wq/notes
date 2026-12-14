@@ -52,7 +52,7 @@ async function accessState(session,key){
 async function setSession(session){
   clearAuthTransition();
   // Previous grants are retained in Firebase; none apply to the new exam.
-  session.contentAccess={};
+  session.contentAccess={mag202612:(await accessState(session,'mag202612AllowedUids')).allowed};
   currentSession=session;window.NX_SESSION=session;
   document.querySelectorAll('[data-admin-visible]').forEach(function(element){
     element.hidden=session.profile.role!=='admin';

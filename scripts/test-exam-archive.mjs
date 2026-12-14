@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {firebaseFixture} from './study-browser-fixture.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
-const active=new Set(['index.html','login.html','me.html','history.html','manage.html']);
+const active=new Set(['index.html','login.html','me.html','history.html','manage.html','en-mag-202612-u1-3.html']);
 const html=fs.readdirSync(root).filter(f=>f.endsWith('.html'));
 const archived=html.filter(f=>!active.has(f));
 const prelude=fs.readFileSync(path.join(root,'auth-prelude.js'),'utf8');
@@ -22,7 +22,7 @@ for(const file of html){
   assert.equal(timers,archived.includes(file)?0:1,file+' no redirect timeout');
 }
 // Old lesson files and banks are byte-for-byte preserved in GitHub.
-for(const file of fs.readdirSync(root).filter(f=>/\.(html|js)$/.test(f)&&!['index.html','manage.html','home.js','manage.js','auth-prelude.js','auth-gate.js'].includes(f))){
+for(const file of fs.readdirSync(root).filter(f=>/\.(html|js)$/.test(f)&& !f.startsWith('en-mag-202612') && !f.startsWith('mag-202612') && !['index.html','manage.html','home.js','manage.js','auth-prelude.js','auth-gate.js'].includes(f))){
   assert.equal(fs.readFileSync(path.join(root,file),'utf8'),execFileSync('git',['show','12daa6d:'+file],{cwd:root,encoding:'utf8',maxBuffer:10*1024*1024}),file+' preserved');
 }
 for(const file of ['index.html','manage.html']){
@@ -43,7 +43,7 @@ for(const role of ['admin','user']){
   assert.equal(elements.get('manageLink').hidden,role!=='admin');
 }
 assert.match(fs.readFileSync(path.join(root,'auth-gate.js'),'utf8'),/async function start\(\)\{\s+if\(window.NX_PAGE_ARCHIVED\)return;/);
-assert.match(fs.readFileSync(path.join(root,'auth-gate.js'),'utf8'),/session.contentAccess=\{\};/);
+assert.match(fs.readFileSync(path.join(root,'auth-gate.js'),'utf8'),/session.contentAccess=\{mag202612:/);
 console.log('PASS: '+archived.length+' archived routes, unchanged lesson files and banks, role-specific home, no old entries or inherited grants.');
 // Optional full browser verification on hosts with Playwright Chromium installed.
 if(!process.env.TEST_BROWSER)process.exit(0);
@@ -87,8 +87,8 @@ try{
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home fits '+width);
     }
-    assert.deepEqual(await page.evaluate(()=>window.NX_SESSION.contentAccess),{});
-    assert.equal(await page.locator('a[href*="en-"]').count(),0,'no false ready links');
+    assert.equal(await page.evaluate(()=>window.NX_SESSION.contentAccess.mag202612),role==='admin');
+    assert.equal(await page.locator('a[href*="en-"]:visible').count(),role==='admin'?2:0,'only current entry');
     assert.equal(errors.length,0,errors.join('\n'));
     for(const file of archived){
       await page.goto(base+'/'+file+'?tab=quiz#old');
@@ -100,7 +100,7 @@ try{
     if(role==='admin'){
       await page.goto(base+'/manage.html#content');
       await page.locator('#contentPanel').waitFor({state:'visible'});
-      assert.equal(await page.locator('#contentPanel a').count(),0,'no archived admin links');
+      assert.equal(await page.locator('#contentPanel a').count(),1,'only current admin link');
       assert.equal(await page.locator('[data-open-vocab-access]').count(),0,'no archived grant controls');
       assert.ok((await page.locator('#archivedPermissions').textContent()).includes('已封存'));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'admin fits tablet');
