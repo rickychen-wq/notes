@@ -4,7 +4,6 @@ import {
 } from './firebase-core.js';
 import {attemptIdFromScoreId,bestScore,discardLegacyScores,highestScores} from './stats-utils.js';
 import {clean,correctAnswerFrom,userAnswerFrom} from './attempt-utils.js';
-import {SECOND_VOCAB_ACCESS_KEY} from './study-quiz-core.js';
 
 const SPECIAL_PAGES=new Set(['index','me','manage','history','login','access-admin']);
 const pageId=pageIdFromPath();
@@ -52,7 +51,8 @@ async function accessState(session,key){
 
 async function setSession(session){
   clearAuthTransition();
-  session.contentAccess={secondVocab:(await accessState(session,SECOND_VOCAB_ACCESS_KEY)).allowed,magWeek1:(await accessState(session,'magWeek1AllowedUids')).allowed,magWeek3:(await accessState(session,'magWeek3AllowedUids')).allowed,magWeek4:(await accessState(session,'magWeek4AllowedUids')).allowed,mag1123:(await accessState(session,'mag1123AllowedUids')).allowed,bookL6:(await accessState(session,'bookL6AllowedUids')).allowed,bookReview46:(await accessState(session,'bookReview46AllowedUids')).allowed,bookL4:(await accessState(session,'bookL4AllowedUids')).allowed,bookL5:(await accessState(session,'bookL5AllowedUids')).allowed};
+  // Previous grants are retained in Firebase; none apply to the new exam.
+  session.contentAccess={};
   currentSession=session;window.NX_SESSION=session;
   document.querySelectorAll('[data-admin-visible]').forEach(function(element){
     element.hidden=session.profile.role!=='admin';
@@ -275,6 +275,7 @@ function clearOldLocalScores(){
 }
 
 async function start(){
+  if(window.NX_PAGE_ARCHIVED)return;
   try{localStorage.removeItem('nx:hide');}catch(error){}
   if(isLocalPreview()){
     const role=new URLSearchParams(location.search).get('role')==='admin'?'admin':'user';

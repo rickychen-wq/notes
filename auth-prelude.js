@@ -1,5 +1,11 @@
 (function(){
   document.documentElement.classList.add('nx-auth-pending');
+  // Closed exam pages stay in GitHub, but cannot be reopened by an old link.
+  // This runs before authentication and before legacy inline quizzes can appear.
+  var currentPages=['index','login','me','history','manage'];
+  var page=decodeURIComponent(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+  window.NX_PAGE_ARCHIVED=!currentPages.includes(page);
+  if(window.NX_PAGE_ARCHIVED){location.replace('index.html');return;}
   window.NX_AUTH_TIMEOUT=setTimeout(function(){
     if(!document.documentElement.classList.contains('nx-auth-pending')) return;
     document.documentElement.classList.remove('nx-auth-pending');

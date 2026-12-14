@@ -89,9 +89,9 @@ const vocabHTML=fs.readFileSync(new URL('../en-second-vocab.html',import.meta.ur
 assert.match(vocabHTML,/data-access-key="secondVocabAllowedUids"/);assert.doesNotMatch(vocabHTML,/data-admin-strict/);assert.match(vocabHTML,/src="auth-gate.js"/);
 const manageHTML=fs.readFileSync(new URL('../manage.html',import.meta.url),'utf8');assert.match(manageHTML,/data-admin-strict="true"/);assert.match(manageHTML,/src="auth-gate.js"/);
 const home=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
-assert.match(home,/id="adminWorkspace"[^>]*hidden/);
+assert.match(home,/id="currentMagazineWorkspace"[^>]*hidden/);
 assert.doesNotMatch(home,/PRIVATE PREVIEW|僅管理員|新一輪開始/);
-assert.ok(home.includes('第二次段考準備中'));
+assert.ok(home.includes('本次段考準備中'));
 for(const css of ['study-v2.css','manage-v2.css']){
   const text=fs.readFileSync(new URL('../'+css,import.meta.url),'utf8');assert.equal((text.match(/{/g)||[]).length,(text.match(/}/g)||[]).length);
 }

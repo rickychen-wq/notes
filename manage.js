@@ -1,10 +1,13 @@
 import {auth,collection,db,doc,formatDuration,getDocs,getDoc,serverTimestamp,updateDoc,updatePassword,waitForSession,timestampToDate,SUBJECT_LABELS} from './firebase-core.js';
 import {getUserStats} from './analytics.js';
-import {SECOND_VOCAB_ACCESS_KEY} from './study-quiz-core.js';
 
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ARCHIVED=[
+  ['secondVocabAllowedUids','二段 4500 單字'],['magWeek1AllowedUids','二段雜誌 Week 1'],
+  ['magWeek3AllowedUids','二段雜誌 Week 3'],['magWeek4AllowedUids','二段雜誌 Week 4'],
+  ['mag1123AllowedUids','二段雜誌 U4・U5・U7'],['bookL4AllowedUids','課本 L4'],
+  ['bookL5AllowedUids','課本 L5'],['bookL6AllowedUids','課本 L6'],['bookReview46AllowedUids','課本 L4～L6 總複習'],
   ['finalReviewAllowedUids','段考前複習'],['quickReviewAllowedUids','考前最終速讀'],
   ['morningQuizAllowedUids','明早練習'],['vocabAzAllowedUids','4500 A–Z'],
   ['bookVocabAllowedUids','課本 A–Z'],['magClozeAllowedUids','雜誌 60 題']
@@ -146,7 +149,6 @@ function bind(){
 }
 async function start(){
   session=await waitForSession();if(session.profile.role!=='admin'){location.replace('index.html');return;}
-  window.addEventListener('nx:vocab-access-changed',event=>{if(systemData)systemData[SECOND_VOCAB_ACCESS_KEY]=event.detail.ids;});
   bind();showTab(location.hash.slice(1));await Promise.all([loadSystem(),loadUsers()]);
 }
 start();

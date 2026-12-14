@@ -135,7 +135,7 @@ if(!bioSubjectSource.includes('href="bio-2-1.html"')||!bioSubjectSource.includes
 const homeSource=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const homePreparing=homeSource.includes('data-content-state="preparing"');
 if(homePreparing){
-  if(!homeSource.includes('第二次段考準備中')||!homeSource.includes('第一次段考內容已封存'))fail('index.html','preparing state copy is incomplete');
+  if(!homeSource.includes('本次段考準備中')||!homeSource.includes('過往段考內容已封存'))fail('index.html','preparing state copy is incomplete');
   if(/href="(?:s-|admin-final-review|final-quick-review|admin-morning-quiz|en-vocab-a-z|en-book-vocab-a-z|en-mag-cloze-60)/.test(homeSource)||/data-access-visible=/.test(homeSource)||/class="sub\b/.test(homeSource))fail('index.html','archived first-midterm content is still linked from the home page');
 }else if(!homeSource.includes('25 / 29')||!homeSource.includes('data-done="4" data-total="4"')||!homeSource.includes('var d=25, t=29')||!homeSource.includes('六個科目的筆記與測驗'))fail('index.html','overall or Biology progress was not updated');
 if(/s-(?:physics|geo)\.html/.test(homeSource)||/[>](?:物理|地理)[<]/.test(homeSource))fail('index.html','removed Physics or Geography card is still visible');
