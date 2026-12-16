@@ -185,9 +185,9 @@ for(const marker of ['id="startBtn"','id="qchoices"','id="nextBtn"',"nx:score:bi
   if(!bio31Source.includes(marker))fail('bio-3-1.html',`missing quiz marker: ${marker}`);
 }
 
-if(htmlFiles.length!==53)fail('project',`expected 53 HTML pages, found ${htmlFiles.length}`);
+if(htmlFiles.length!==54)fail('project',`expected 54 HTML pages, found ${htmlFiles.length}`);
 const protectedCount=htmlFiles.filter((file)=>file!=='login.html').length;
-if(protectedCount!==52)fail('project',`expected 52 protected pages, found ${protectedCount}`);
+if(protectedCount!==53)fail('project',`expected 53 protected pages, found ${protectedCount}`);
 
 const finalReviewSource=fs.readFileSync(path.join(root,'admin-final-review.html'),'utf8');
 const expectedFinalCounts={chemistry:23,biology:27,english:15};

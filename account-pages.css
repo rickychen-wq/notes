@@ -81,3 +81,55 @@ html[data-theme="dark"] .login-page{background:radial-gradient(circle at 16% 12%
 @media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}.hero__row{align-items:start;flex-direction:column}.page{padding-top:10px}.login-stage{justify-content:flex-start;width:100vw;max-width:100vw;min-width:0;padding-top:max(calc(env(safe-area-inset-top) + 54px),68px)}.login-brand,.login-card{width:100%;min-width:0}.login-brand{padding-bottom:22px}.login-brand__mark{width:58px;height:58px;margin-bottom:17px}.login-card .card__body{padding:17px}.glass-shard--one{left:-10%;bottom:8%}.login-orb--aqua{right:-8%}}
 @media(max-height:700px) and (max-width:640px){.login-stage{padding-top:max(calc(env(safe-area-inset-top) + 36px),48px)}.login-brand__mark{width:50px;height:50px;margin-bottom:13px}.login-brand{padding-bottom:17px}.login-brand .lead{font-size:14px}.login-brand h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.ambient i,.login-card,.login-brand,.login-orb,.glass-shard,.trend__bar{animation:none}.login-card{transform:none}.login-submit::before{display:none}}
+
+/* ===== 2026-12 改版：Claude 風格外觀層（只改顏色、字體與質感，不動結構與程式） ===== */
+:root{--bg:#FAF9F5;--card:#FFFFFF;--label:#141413;--label2:#3D3D3A;--label3:#73726C;--sep:rgba(31,30,29,.12);--fill:rgba(31,30,29,.055);
+  --blue:#C96442;--green:#2F7A4F;--red:#B4432E;--gold:#B98A2E;--shadow:0 1px 2px rgba(20,20,19,.04),0 12px 30px -18px rgba(20,20,19,.28);
+  --serif:"Newsreader","Noto Serif TC","Noto Serif CJK TC","Songti TC",Georgia,serif;--glass:rgba(255,255,255,.66)}
+html[data-theme="dark"]{--bg:#262624;--card:#30302E;--label:#FAF9F5;--label2:#C2C0B6;--label3:#9C9A92;--sep:rgba(222,220,209,.14);--fill:rgba(250,249,245,.07);
+  --blue:#D97757;--green:#7CC59A;--red:#EE8B74;--gold:#D9B25F;--shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px -20px rgba(0,0,0,.7);--glass:rgba(48,48,46,.62)}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#262624;--card:#30302E;--label:#FAF9F5;--label2:#C2C0B6;--label3:#9C9A92;--sep:rgba(222,220,209,.14);--fill:rgba(250,249,245,.07);
+  --blue:#D97757;--green:#7CC59A;--red:#EE8B74;--gold:#D9B25F;--shadow:0 1px 2px rgba(0,0,0,.25),0 14px 34px -20px rgba(0,0,0,.7);--glass:rgba(48,48,46,.62)}}
+html{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:320px;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 85% -20%,rgba(217,119,87,.08),transparent 60%)}
+.ambient{display:none}
+.sitebar{position:sticky;top:0;z-index:30;max-width:none;padding:calc(env(safe-area-inset-top) + 10px) max(18px,calc((100% - 840px)/2 + 18px)) 10px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--sep)}
+.sitebar a{color:var(--label2);font-weight:650}
+.sitebar__mark{color:var(--label3);font-size:11px;letter-spacing:.14em}
+h1{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
+.eyebrow{color:var(--blue);font-weight:650;letter-spacing:.08em;text-transform:none}
+.section-title{color:var(--label3);font-weight:650;letter-spacing:.06em;text-transform:none}
+.card{background:var(--card);border:1px solid var(--sep)}
+.stat-card{background:var(--card);border:1px solid var(--sep);box-shadow:var(--shadow)}
+.stat-card b{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.01em}
+.trend__bar{background:linear-gradient(180deg,#E08A6D,#C96442)}
+.meter i{background:linear-gradient(90deg,#E08A6D,#C96442)}
+.primary{background:var(--blue);box-shadow:0 8px 20px -10px rgba(201,100,66,.75)}
+.row__title{font-weight:650}
+.pill--admin{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.history-tabs button[aria-pressed="true"],.segmented button[aria-pressed="true"]{box-shadow:0 1px 3px rgba(20,20,19,.14),0 0 0 .5px var(--sep)}
+.detail-dialog{border:1px solid var(--sep);border-radius:24px}
+.detail-dialog h2{font-family:var(--serif);font-weight:600}
+/* 登入頁 */
+.login-page{background:radial-gradient(120% 70% at 88% -10%,rgba(217,119,87,.16),transparent 58%),radial-gradient(90% 60% at -10% 108%,rgba(185,138,46,.10),transparent 60%),var(--bg)}
+html[data-theme="dark"] .login-page{background:radial-gradient(120% 70% at 88% -10%,rgba(217,119,87,.14),transparent 58%),radial-gradient(90% 60% at -10% 108%,rgba(185,138,46,.08),transparent 60%),var(--bg)}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) .login-page{background:radial-gradient(120% 70% at 88% -10%,rgba(217,119,87,.14),transparent 58%),radial-gradient(90% 60% at -10% 108%,rgba(185,138,46,.08),transparent 60%),var(--bg)}}
+.login-page::before{display:none}
+.login-orb,.glass-shard{display:none}
+.login-backdrop::after{opacity:.06}
+.login-brand__mark{width:58px;height:58px;margin-bottom:22px;border-radius:18px;background:var(--blue);filter:none;box-shadow:0 16px 30px -14px rgba(201,100,66,.8),inset 0 0 0 .5px rgba(255,255,255,.25)}
+.login-brand__mark span{display:none}
+.login-brand__mark svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.login-brand h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--label);font-size:clamp(38px,10.5vw,48px);letter-spacing:-.02em}
+.login-card{border:1px solid var(--sep);background:color-mix(in srgb,var(--card) 84%,transparent);box-shadow:0 26px 60px -28px rgba(20,20,19,.38);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.login-card::before{display:none}
+.login-card .segmented{border:0;background:var(--fill)}
+.login-card .segmented button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 3px rgba(20,20,19,.14),0 0 0 .5px var(--sep)}
+.field-control input{background:var(--card);border:1px solid var(--sep);box-shadow:none}
+.field-control input:focus{background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 16%,transparent)}
+.login-submit{background:var(--blue);box-shadow:0 14px 28px -14px rgba(201,100,66,.85)}
+.login-submit::before{display:none}
+.login-submit:hover{box-shadow:0 16px 32px -14px rgba(201,100,66,.9)}
+.login-privacy span{color:var(--blue);filter:none}

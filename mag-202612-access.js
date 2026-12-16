@@ -15,7 +15,7 @@ async function init(){
   // The home page scopes the design tokens to .v2, so the dialog carries them too.
   dialog.className='v2 vocab-access-dialog';dialog.id='vocabAccessDialog';
   dialog.setAttribute('aria-labelledby','vocabAccessTitle');
-  dialog.innerHTML=`<div class="vocab-access-head"><div><h2 id="vocabAccessTitle">開放對象</h2><p>本次段考 · 雜誌 U1～U3</p></div><button type="button" class="v2-btn" id="closeVocabAccess" aria-label="關閉開放對象">✕</button></div>
+  dialog.innerHTML=`<div class="vocab-access-head"><div><h2 id="vocabAccessTitle">開放對象</h2><p>本次段考名單 · 雜誌 U1～U3、4500 12-2 共用</p></div><button type="button" class="v2-btn" id="closeVocabAccess" aria-label="關閉開放對象">✕</button></div>
     <label class="v2-field"><span>搜尋同學</span><input id="vocabAccessSearch" type="search" placeholder="輸入姓名或帳號名稱" autocomplete="off"></label>
     <div class="v2-toolbar"><span class="v2-caption" id="vocabAccessCount" role="status"></span><div class="v2-actions"><button type="button" class="v2-link" id="selectVocabUsers">全選</button><button type="button" class="v2-link" id="clearVocabUsers">清空</button></div></div>
     <div class="vocab-access-users" id="vocabAccessUsers"></div>

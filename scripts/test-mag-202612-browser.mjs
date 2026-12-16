@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {firebaseFixture} from './study-browser-fixture.mjs';
 import {SECOND_VOCAB as words,VOCAB_UNITS as units} from '../en-mag-202612-u1-3-data.js';
@@ -22,10 +21,11 @@ for(const w of words){
  assert.ok(!judgeAnswer(w,'完全沒有這個意思','en-cn'));
  if(w.kind==='main'){assert.ok(judgeAnswer(w,w.word.toUpperCase().split('').join(' '),'cn-en'));assert.ok(!judgeAnswer(w,w.word+'x','cn-en'));}
 }
-// Exercise the actual local phrase judge, including optional textbook placeholders.
+// Exercise the shared phrase judge with this page's exact settings (en-mag-202612-u1-3.js).
 const source=fs.readFileSync(new URL('../en-mag-202612-u1-3.js',import.meta.url),'utf8');
-const gradeBlock=source.slice(source.indexOf('function grade('),source.indexOf('\nconst modeNames'));
-const judgeContext={judgeAnswer};vm.runInNewContext(gradeBlock,judgeContext);
+assert.ok(source.includes("variants:{memorize:['memorise']}")&&source.includes("phraseForms:{'date back':['date back to','date from']}"),'page grading settings');
+const {makeGrader}=await import('../vocab-grade.js');
+const judgeContext={grade:makeGrader({variants:{memorize:['memorise']},phraseForms:{'date back':['date back to','date from']}})};
 for(const [term,input] of [["in sb's favor",'IN YOUR FAVOR'],['it pays to','It pays to V.'],['half the battle','only half the battle'],['make sth count','make it count'],['date back','date back to'],['take pleasure in',' TAKE  PLEASURE IN ']])assert.ok(judgeContext.grade(words.find(w=>w.word===term),input,'cn-en'),input);
 assert.ok(judgeContext.grade(words.find(w=>w.word==='memorize'),'memorise','cn-en'));
 console.log('PASS: photo inventory 26 headwords + 9 phrases, distractors, Chinese meanings, spelling and phrase variants.');

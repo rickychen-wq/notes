@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-admin-only="true" data-access-key="mag202612AllowedUids" data-admin-fallback="index.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="段考筆記">
+<meta name="apple-mobile-web-app-title" content="段考筆記">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=20261216">
+<link rel="apple-touch-icon" sizes="167x167" href="icon-167.png?v=20261216">
+<link rel="apple-touch-icon" sizes="152x152" href="icon-152.png?v=20261216">
+<link rel="manifest" href="app.webmanifest?v=20261216">
+<link rel="icon" href="favicon.svg?v=20261216" type="image/svg+xml">
+<title>4500 單字 12-2｜段考筆記</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('nx:theme')}catch(e){}if(t!=='light'&&t!=='dark')return;document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='dark'?'#262624':'#FAF9F5';m.removeAttribute('media')})})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="app-shell.css?v=20261216"><link rel="stylesheet" href="ui.css?v=20261216">
+<script src="auth-prelude.js"></script><script type="module" src="auth-gate.js"></script>
+</head>
+<body class="ui vocab-page">
+<header class="topbar">
+  <a class="topbar__back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>首頁</a>
+  <span class="topbar__title">4500 · 12-2</span>
+  <span></span>
+</header>
+<main class="page">
+  <header class="hero enter">
+    <p class="overline">英文 · 4500 · 本次段考</p>
+    <h1 class="title">4500 單字</h1>
+    <p class="subtitle">英文字彙字識⁺ Levels 3&amp;4 · 12-2</p>
+    <div class="meta"><span class="is-accent">51 主單字</span><span>8 片語</span><span>p.254–260</span></div>
+  </header>
+  <section class="stat-row enter enter-2" aria-label="我的進度">
+    <div class="stat stat--star"><b id="statStarred">0</b><span>★ 收藏</span></div>
+    <div class="stat stat--weak"><b id="statWrong">0</b><span>待複習</span></div>
+    <div class="stat"><b>59</b><span>字詞總數</span></div>
+  </section>
+  <div class="admin-bar" data-admin-visible hidden><div><b>開放對象（本次段考名單）</b><span class="caption" data-vocab-access-status>尚未開放給同學</span></div><button type="button" class="btn btn--soft btn--sm" data-open-vocab-access>管理</button></div>
+  <div id="panelAnchor"></div>
+  <div id="pageLoading" class="loading-card" role="status"><div class="skeleton"></div><div class="skeleton"></div><p>正在核對帳戶並載入單字…</p></div>
+  <div id="pageLoadError" class="card error-card" hidden><h2>單字暫時沒有載入</h2><p>請確認連線後重試，原有紀錄不會被清除。</p><button class="btn btn--primary" id="retryPage" type="button">重新載入</button></div>
+  <div id="studyContent" hidden>
+    <section id="wordsPanel" role="tabpanel" aria-labelledby="wordsTab">
+      <div class="filters">
+        <div class="filter-row" data-unit-control><span class="filter-label">範圍</span><div class="chips" id="wordUnits" aria-label="複習範圍"></div><button type="button" class="link-btn" id="allWordUnits">全選／清空</button></div>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="sr-only">找單字</span><input id="wordSearch" type="search" placeholder="搜尋英文或中文意思" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <div class="pill-row">
+          <label class="pill-select">範圍<select id="wordScope"><option value="all">全部</option><option value="starred">★ 收藏</option><option value="wrong">待複習</option></select></label>
+          <label class="pill-select" data-kind-control>類型<select id="wordKind"><option value="main">主單字</option><option value="required">主單字＋片語</option><option value="phrase">片語</option><option value="all">全部字詞</option></select></label>
+          <label class="pill-select">排序<select id="wordOrder"><option value="book">課本順序</option><option value="az">A–Z</option></select></label>
+        </div>
+        <div class="alpha" id="alphabet" aria-label="依字首篩選"></div>
+      </div>
+      <div class="list-head"><span class="caption" id="wordCount" role="status"></span><div class="segmented" id="meaningMode" aria-label="中文顯示方式"><button type="button" data-mode="show" aria-pressed="true">顯示中文</button><button type="button" data-mode="tap" aria-pressed="false">遮住中文</button></div></div>
+      <div class="word-list" id="wordList"></div>
+      <p class="caption footnote">書上編號 1–51 的主單字，加上 8 組標「片」的片語。等級 L3／L4 與「大考」年度照課本標示；例句請看課本。</p>
+    </section>
+    <section id="quizPanel" role="tabpanel" aria-labelledby="quizTab" hidden>
+      <div class="resume" id="resumeBanner" hidden><div><b>有一份未完成的測驗</b><span id="resumeCopy">有一份未完成的測驗</span></div><div class="actions"><button type="button" class="btn btn--primary btn--sm" id="resumeQuiz">繼續作答</button><button type="button" class="btn btn--sm" id="discardDraft">另開新一份</button></div></div>
+      <div id="quizSetup">
+        <h2 class="section-title">練習方式</h2>
+        <div class="methods" id="quizMethods" aria-label="測驗模式"><button type="button" class="method" data-mode="choice" aria-pressed="true"><i>A</i><strong>選擇題</strong><small>看中文選英文</small></button><button type="button" class="method" data-mode="type-en" aria-pressed="false"><i>Aa</i><strong>中 → 英</strong><small>手打英文拼字</small></button><button type="button" class="method" data-mode="type-cn" aria-pressed="false"><i>中</i><strong>英 → 中</strong><small>手打中文意思</small></button></div>
+        <div class="section-head" data-unit-control><h2 class="section-title">這次練哪些？</h2><button type="button" class="link-btn" id="allQuizUnits">全選／清空</button></div>
+        <div class="chips chips--wrap" id="quizUnits" aria-label="測驗範圍" data-unit-control></div>
+        <div class="group">
+          <label class="group-row" data-kind-control><span>出題類型</span><select id="quizKind"><option value="main">只考主單字</option><option value="required">主單字＋片語</option><option value="phrase">只考片語</option><option value="all">全部字詞</option></select></label>
+          <label class="group-row"><span>範圍</span><select id="quizScope"><option value="all">全部</option><option value="starred">★ 收藏難字</option><option value="wrong">待複習錯字</option></select></label>
+          <label class="group-row"><span>字首</span><select id="quizLetter"><option value="">A–Z 全部</option></select></label>
+          <label class="group-row"><span>題數</span><select id="quizCount"><option value="10">10 題</option><option value="20" selected>20 題</option><option value="30">30 題</option><option value="all">全部</option></select></label>
+        </div>
+        <p class="caption" id="quizRule">四個形近或易混淆的選項；選完不會自動跳題。</p>
+        <div class="start-card"><div><b id="poolCount">0</b> <span>個可測字詞</span><div class="caption" id="actualCount"></div></div><button type="button" class="btn btn--primary btn--lg" id="startQuiz">開始練習</button></div>
+      </div>
+      <div id="quizRun" hidden>
+        <div class="run-head"><span id="questionProgress"></span><button type="button" class="btn btn--ghost btn--sm" id="pauseQuiz">暫存離開</button></div>
+        <div class="progress" role="progressbar" aria-label="作答進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+        <article class="q-card"><div class="q-label" id="questionLabel"></div><div class="q-pos" id="questionPos"></div><h2 class="q-prompt" id="questionPrompt" tabindex="-1"></h2><p class="q-hint" id="questionHint"></p></article>
+        <div class="q-options" id="questionOptions"></div>
+        <section id="answerFeedback" class="feedback" aria-live="polite" hidden></section>
+        <div class="quiz-dock" id="quizDock" data-state="open">
+          <button type="button" class="btn btn--ghost" id="skipQuestion">還不會</button>
+          <form class="composer" id="answerForm" hidden><input id="typedAnswer" aria-label="輸入答案" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="send" type="submit" id="submitAnswer" aria-label="送出答案"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg></button></form>
+          <button type="button" class="btn btn--primary" id="nextQuestion" hidden>下一題 →</button>
+        </div>
+        <p class="keyboard-hint"><kbd>Enter</kbd> 送出答案；看完解析再按一次到下一題。選擇題可按 <kbd>1</kbd>–<kbd>4</kbd>。</p>
+      </div>
+      <div id="quizResult" hidden>
+        <div class="card result-hero"><div class="score-ring" id="resultRing"><div class="result-score" id="resultScore"></div></div><h2 id="resultTitle"></h2><p class="caption" id="resultScope"></p><div class="result-stats" id="resultStats"></div><div class="actions"><button type="button" class="btn btn--primary" id="retryWrong">只測這次錯的</button><button type="button" class="btn" id="newQuiz">再選一份</button></div></div>
+        <h3 class="section-title">逐題回顧・對錯都有解析</h3><div class="answers" id="resultAnswers"></div>
+      </div>
+    </section>
+    <div class="sync" id="syncLine" data-state="pending"><span class="sync-dot" aria-hidden="true"></span><span id="syncStatus" role="status">準備同步學習紀錄</span><button type="button" id="retrySync" hidden>重試同步</button></div>
+  </div>
+</main>
+<nav class="dock" aria-label="切換單字與測驗">
+  <div class="dock__tabs" role="tablist" aria-label="學習方式" data-active="words"><span class="dock__indicator" aria-hidden="true"></span><button type="button" id="wordsTab" role="tab" aria-selected="true" aria-controls="wordsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.6c2.6-1.1 5.1-1 7.5.6v12.9c-2.4-1.5-4.9-1.6-7.5-.6V5.6Z"/><path d="M19.5 5.6c-2.6-1.1-5.1-1-7.5.6v12.9c2.4-1.5 4.9-1.6 7.5-.6V5.6Z"/></svg>單字</button><button type="button" id="quizTab" role="tab" aria-selected="false" aria-controls="quizPanel" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l10.2-10.2a2.83 2.83 0 0 0-4-4L4.5 15.5v4Z"/><path d="m13.4 6.6 4 4"/></svg>測驗</button></div>
+  <span class="dock__account" data-account-slot></span>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="discardDialog" class="sheet"><h2>另開一份測驗？</h2><p>只會放棄目前還沒交卷的進度。已完成的測驗紀錄、收藏與錯字都會保留。</p><div class="actions"><button type="button" class="btn" id="cancelDiscard">繼續保留</button><button type="button" class="btn btn--primary" id="confirmDiscard">另開新一份</button></div></dialog>
+<script type="module" src="en-4500-202612.js"></script>
+<script type="module" src="mag-202612-access.js"></script>
+</body>
+</html>

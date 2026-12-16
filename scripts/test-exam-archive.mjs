@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {firebaseFixture} from './study-browser-fixture.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
-const active=new Set(['index.html','login.html','me.html','history.html','manage.html','en-mag-202612-u1-3.html']);
+const active=new Set(['index.html','login.html','me.html','history.html','manage.html','en-mag-202612-u1-3.html','en-4500-202612.html']);
 const html=fs.readdirSync(root).filter(f=>f.endsWith('.html'));
 const archived=html.filter(f=>!active.has(f));
 const prelude=fs.readFileSync(path.join(root,'auth-prelude.js'),'utf8');
@@ -22,7 +22,9 @@ for(const file of html){
   assert.equal(timers,archived.includes(file)?0:1,file+' no redirect timeout');
 }
 // Old lesson files and banks are byte-for-byte preserved in GitHub.
-for(const file of fs.readdirSync(root).filter(f=>/\.(html|js)$/.test(f)&& !f.startsWith('en-mag-202612') && !f.startsWith('mag-202612') && !['index.html','manage.html','home.js','manage.js','auth-prelude.js','auth-gate.js'].includes(f))){
+// 2026-12 改版：目前使用中的頁面（首頁、登入、學習狀況、管理）與新的共用模組可以改；封存內容一律不動。
+const redesigned=['index.html','login.html','me.html','history.html','manage.html','home.js','manage.js','auth-prelude.js','auth-gate.js','vocab-app.js','vocab-grade.js','vocab-202612-store.js'];
+for(const file of fs.readdirSync(root).filter(f=>/\.(html|js)$/.test(f)&& !f.startsWith('en-mag-202612') && !f.startsWith('mag-202612') && !f.startsWith('en-4500-202612') && !redesigned.includes(f))){
   assert.equal(fs.readFileSync(path.join(root,file),'utf8'),execFileSync('git',['show','12daa6d:'+file],{cwd:root,encoding:'utf8',maxBuffer:10*1024*1024}),file+' preserved');
 }
 for(const file of ['index.html','manage.html']){
@@ -88,7 +90,7 @@ try{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home fits '+width);
     }
     assert.equal(await page.evaluate(()=>window.NX_SESSION.contentAccess.mag202612),role==='admin');
-    assert.equal(await page.locator('a[href*="en-"]:visible').count(),role==='admin'?2:0,'only current entry');
+    assert.equal(await page.locator('a[href*="en-"]:visible').count(),role==='admin'?4:0,'only current entries (magazine + 4500)');
     assert.equal(errors.length,0,errors.join('\n'));
     for(const file of archived){
       await page.goto(base+'/'+file+'?tab=quiz#old');
