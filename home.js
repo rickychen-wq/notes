@@ -16,7 +16,7 @@ function greetingFor(hour){
   if(hour>=18&&hour<23)return '晚上好';
   return '夜深了';
 }
-function countTrue(map){return Object.values(map&&typeof map==='object'?map:{}).filter(value=>value===true).length;}
+function countTrue(map,prefix=''){return Object.entries(map&&typeof map==='object'?map:{}).filter(([key,value])=>value===true&&key.startsWith(prefix)).length;}
 function showCount(id,text,count){const el=document.getElementById(id);if(!el)return;el.textContent=text+' '+count;el.hidden=!count;}
 
 async function start(){
@@ -29,10 +29,10 @@ async function start(){
   const canMagazine=isAdmin||session.contentAccess?.mag202612===true;
   document.getElementById('currentMagazineWorkspace').hidden=!canMagazine;
   document.getElementById('preparingPanel').hidden=canMagazine;
-  document.getElementById('homeLead').textContent=canMagazine?'英文已上線：雜誌 U1～U3、4500 12\u20112，今天從哪一份開始？':'新的範圍與複習內容正在整理。';
+  document.getElementById('homeLead').textContent=canMagazine?'英文已上線：雜誌 U1～U3、4500 12\u20112 和 13\u20111，今天從哪一份開始？':'新的範圍與複習內容正在整理。';
   const mag=session.profile.mag202612||{},vocab=session.profile.vocab202612||{};
   showCount('magStarred','★',countTrue(mag.starred));showCount('magWrong','待複習',countTrue(mag.wrong));
-  showCount('vocabStarred','★',countTrue(vocab.starred));showCount('vocabWrong','待複習',countTrue(vocab.wrong));
+  for(const unit of ['12-2','13-1']){const id='vocab'+unit.replace('-','');showCount(id+'Starred','★',countTrue(vocab.starred,unit+'-'));showCount(id+'Wrong','待複習',countTrue(vocab.wrong,unit+'-'));}
   if(session.preview){document.getElementById('homeSummary').textContent='最常讀英文 · 測驗平均 86%';document.getElementById('homeMetric').textContent='1 小時 18 分';return;}
   try{
     const stats=await getUserStats(session.user.uid,7);

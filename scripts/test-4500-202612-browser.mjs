@@ -13,12 +13,15 @@ import {makeGrader} from '../vocab-grade.js';
 const expectedMain=['explanation','farewell','feedback','flatter','gang','gossip','greeting','greetings','harmony','interact','interaction',
  'invitation','mob','mutual','nickname','oppose','owe','participation','partnership','permission','permit','persuade','protest','quarrel',
  'rebel','reception','refusal','rejection','representation','reputation','request','rescue','resistance','respectable','respectful','response',
- 'responsibility','revenge','rumor','scold','staff','steal','sue','suggestion','tease','torture','transfer','troop','union','unite','wed'];
+ 'responsibility','revenge','rumor','scold','staff','steal','sue','suggestion','tease','torture','transfer','troop','union','unite','wed',
+ // 13-1：p.264–268 的 42 個主單字，與 5 組「片」。
+ 'acid','apron','arch','arms','ash','audio','baggage','barrel','battery','bead','bin','blade','bracelet','brick','broom','bucket','bulb','bullet','cable','cane',
+ 'cargo','carpet','cart','cigarette','clay','clothe','cone','container','cooker','copper','cord','cotton','cushion','device','disk','drill','earphone','explosive','faucet','flashlight','fossil','frame'];
 const main=words.filter(w=>w.kind==='main'),phrases=words.filter(w=>w.kind==='phrase');
 assert.deepEqual(main.map(w=>w.word),expectedMain);
-assert.equal(phrases.length,8);assert.equal(words.length,59);assert.equal(new Set(words.map(w=>w.id)).size,59);
-assert.deepEqual(units.map(u=>[u.id,u.count,u.pages]),[['12-2',59,'254–260']]);
-const pageOf={explanation:254,interaction:254,invitation:255,owe:255,participation:256,quarrel:256,rebel:257,rescue:257,resistance:258,rumor:258,scold:259,transfer:259,troop:260,wed:260};
+assert.equal(phrases.length,13);assert.equal(words.length,106);assert.equal(new Set(words.map(w=>w.id)).size,106);
+assert.deepEqual(units.map(u=>[u.id,u.count,u.pages]),[['12-2',59,'254–260'],['13-1',47,'264–268']]);
+const pageOf={explanation:254,interaction:254,invitation:255,owe:255,participation:256,quarrel:256,rebel:257,rescue:257,resistance:258,rumor:258,scold:259,transfer:259,troop:260,wed:260,acid:264,bead:264,bin:265,cane:265,cargo:266,copper:266,cord:267,earphone:267,explosive:268,frame:268};
 for(const [word,page] of Object.entries(pageOf))assert.equal(main.find(w=>w.word===word).page,page,word+' page');
 for(const w of words){
  assert.match(w.id,/^\d{2}-\d-p?\d+$/);assert.equal(w.distractors.length,3,w.word);
@@ -29,16 +32,17 @@ for(const w of words){
  if(w.kind==='main'){assert.ok(judgeAnswer(w,w.word.toUpperCase().split('').join(' '),'cn-en'));assert.ok(!judgeAnswer(w,w.word+'x','cn-en'));assert.match(w.level,/^L[34]$/);}
 }
 const source=fs.readFileSync(new URL('../en-4500-202612.js',import.meta.url),'utf8');
-assert.ok(source.includes("variants:{rumor:['rumour']}"),'page grading settings');
-const grade=makeGrader({variants:{rumor:['rumour']}});
+assert.ok(source.includes("variants:{rumor:['rumour'],disk:['disc']}"),'page grading settings');
+const grade=makeGrader({variants:{rumor:['rumour'],disk:['disc']}});
 const find=term=>words.find(w=>w.word===term);
 for(const [term,input] of [['in harmony with sb./sth.','in harmony with'],['come/go to sb’s rescue','go to his rescue'],['come/go to sb’s rescue','come to the rescue'],
   ['at sb’s request','at my request'],['at sb’s request','at the request of'],['revenge oneself on sb.','revenge myself on him'],['live up to one’s reputation','LIVE UP TO HIS REPUTATION'],
-  ['in revenge for sb./sth.','in revenge for'],['owing to',' owing  to '],['on request','on request']])assert.ok(grade(find(term),input,'cn-en'),term+' ← '+input);
+  ['in revenge for sb./sth.','in revenge for'],['owing to',' owing  to '],['on request','on request'],['a drop in the bucket/ocean','a drop in the ocean'],['a drop in the bucket/ocean','drop in the bucket'],['be tied to one’s mother’s apron strings','be tied to his mother\'s apron strings'],['clothe oneself in sth.','clothe themselves in'],['clothe oneself in sth.','be clothed in']])assert.ok(grade(find(term),input,'cn-en'),term+' ← '+input);
 for(const [term,input] of [['come/go to sb’s rescue','come to rescue me please'],['owing to','owe to'],['on request','on demand']])assert.ok(!grade(find(term),input,'cn-en'),term+' ✗ '+input);
 assert.ok(grade(find('rumor'),'Rumour','cn-en'));assert.ok(!grade(find('rumor'),'rumer','cn-en'));
+assert.ok(grade(find('disk'),'disc','cn-en'));for(const [w,c] of [['cargo','貨物'],['drill','訓練'],['ash','灰燼'],['bead','珠子'],['clothe','給…衣服穿'],['barrel','桶'],['explosive','爆炸性的'],['earphone','耳機']])assert.ok(grade(find(w),c,'en-cn'),w+' '+c);
 assert.ok(grade(find('transfer'),'調動','en-cn'));assert.ok(grade(find('sue'),'提起訴訟','en-cn'));assert.ok(grade(find('owe'),'歸功於','en-cn'));
-console.log('PASS: 12-2 inventory 51 headwords + 8 phrases, pages, distractors, Chinese meanings, spelling and phrase variants.');
+console.log('PASS: 12-2 + 13-1 inventory 93 headwords + 13 phrases, pages, distractors, Chinese meanings, spelling and phrase variants.');
 
 const modules=process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
 const {chromium}=modules?await import(pathToFileURL(path.join(modules,'playwright/index.mjs'))):await import('playwright');
@@ -81,12 +85,12 @@ async function fits(page){check(await page.evaluate(()=>document.documentElement
 async function getDraft(page,uid='test-admin'){return page.evaluate(uid=>JSON.parse(localStorage.getItem('nx:vocab-202612:'+uid+':draft')),uid);}
 try{
  const {page,errors}=await create('admin');
- await loaded(page,'index.html');check(await page.locator('a[href="en-4500-202612.html"]').isVisible(),'admin sees 4500 card');
+ await loaded(page,'index.html');check(await page.locator('a[href="en-4500-202612.html?unit=13-1"]').isVisible(),'admin sees 4500 card');
  await loaded(page);
- check(await page.locator('.word-card').count()===51,'default 51 headwords');
+ check(await page.locator('.word-card').count()===93,'default 93 headwords');
  check(await page.locator('[data-kind-control]').first().isVisible(),'type filter shown (phrases exist)');
- check(!await page.locator('#wordUnits').isVisible(),'single range hides range chips');
- for(const [kind,count] of [['phrase',8],['required',59],['all',59],['main',51]]){await page.locator('#wordKind').selectOption(kind);check(await page.locator('.word-card').count()===count,kind+' count');}
+ check(await page.locator('#wordUnits [data-unit]').count()===2,'two range chips');
+ for(const [kind,count] of [['phrase',13],['required',106],['all',106],['main',93]]){await page.locator('#wordKind').selectOption(kind);check(await page.locator('.word-card').count()===count,kind+' count');}
  check((await page.locator('.word-title').first().textContent())==='explanation','book order first');
  check((await page.locator('[data-id="12-2-47"] .badge--exam').textContent()).includes('111'),'exam years badge');
  await page.locator('#wordSearch').fill('互動');check(await page.locator('.word-card').count()===2,'Chinese search');await page.locator('#wordSearch').fill('');
@@ -96,12 +100,12 @@ try{
  check((await page.locator('#statStarred').textContent())==='1','starred stat');
  for(const width of [320,390,768]){await page.setViewportSize({width,height:900});await fits(page);}
  await page.setViewportSize({width:390,height:844});
- await page.locator('#quizTab').click();check(await page.locator('#poolCount').textContent()==='51','main quiz count');
- await page.locator('#quizKind').selectOption('phrase');check(await page.locator('#poolCount').textContent()==='8','phrase quiz count');
+ await page.locator('#quizTab').click();check(await page.locator('#poolCount').textContent()==='93','main quiz count');
+ await page.locator('#quizKind').selectOption('phrase');check(await page.locator('#poolCount').textContent()==='13','phrase quiz count');
  await page.locator('[data-mode="type-en"]').click();await page.locator('#quizCount').selectOption('all');await page.locator('#startQuiz').click();
  check(await page.evaluate(()=>document.body.classList.contains('is-running')),'dock hidden while answering');
  const d=await getDraft(page),w=words.find(w=>w.id===d.ids[0]);
- await page.locator('#typedAnswer').fill((w.forms[0]||w.word).replace(/sb’s|sb\.\/sth\.|sb\.|oneself/g,'').toUpperCase());await page.locator('#typedAnswer').press('Enter');
+ await page.locator('#typedAnswer').fill((w.forms[0]||w.word).replace(/sb’s|sb\.\/sth\.|sb\.|oneself|one’s/g,'').toUpperCase());await page.locator('#typedAnswer').press('Enter');
  check(await page.locator('#answerFeedback.vok').isVisible(),'phrase without placeholders accepted: '+w.word);
  await page.locator('#typedAnswer').press('Enter');check((await page.locator('#questionProgress').textContent()).startsWith('2 /'),'Enter next');
  await page.locator('#pauseQuiz').click();check(!await page.evaluate(()=>document.body.classList.contains('is-running')),'dock back after pause');
@@ -118,14 +122,17 @@ try{
  const d2=await getDraft(page),w2=words.find(w=>w.id===d2.ids[0]);await page.locator('#typedAnswer').fill(w2.word+'q');await page.locator('#typedAnswer').press('Enter');
  check(await page.locator('#answerFeedback.vno').isVisible(),'misspelling rejected');check((await page.locator('#answerFeedback').textContent()).includes(w2.word),'shows correct spelling');
  await page.waitForFunction(id=>window.__WRITES.some(w=>w.patch&&w.patch['vocab202612.wrong.'+id]===true),w2.id,{timeout:5000});check(true,'wrong flag saved');
+ await loaded(page,file+'?unit=13-1');check(await page.locator('.word-card').count()===42,'13-1 link shows 42 headwords');check(await page.locator('[data-id="13-1-35"] .word-title').textContent()==='disk/disc','book spelling shown');
+ await page.locator('[data-id="13-1-35"] [data-action="star"]').click();await page.waitForFunction(()=>window.__WRITES.some(w=>w.patch&&w.patch['vocab202612.starred.13-1-35']===true));
+ await loaded(page,file+'?unit=13-1&tab=quiz');check(await page.locator('#poolCount').textContent()==='42','13-1 quiz link');
  check(errors.length===0,errors.join('\n'));
 
  const denied=await create('user',{mag202612AllowedUids:['someone-else']});let bankFetched=false;
  denied.page.on('request',r=>{if(r.url().includes('en-4500-202612-data'))bankFetched=true;});
- await loaded(denied.page,'index.html');check(!await denied.page.locator('a[href="en-4500-202612.html"]').isVisible(),'no card without grant');
+ await loaded(denied.page,'index.html');check(!await denied.page.locator('a[href="en-4500-202612.html?unit=13-1"]').isVisible(),'no card without grant');
  await denied.page.goto(base+'/'+file);await denied.page.waitForURL('**/index.html');check(!bankFetched,'unauthorized bank never loaded');
  const granted=await create('user',{mag202612AllowedUids:['classmate-1']},'classmate-1');
- await loaded(granted.page,'index.html');check(await granted.page.locator('a[href="en-4500-202612.html"]').isVisible(),'shared exam grant shows card');
+ await loaded(granted.page,'index.html');check(await granted.page.locator('a[href="en-4500-202612.html?unit=13-1"]').isVisible(),'shared exam grant shows card');
  await loaded(granted.page);check(await granted.page.locator('[data-open-vocab-access]').isHidden(),'student cannot manage permissions');
  await granted.page.locator('#quizTab').click();await granted.page.locator('#quizLetter').selectOption('T');await granted.page.locator('[data-mode="type-cn"]').click();await granted.page.locator('#startQuiz').click();
  const d3=await getDraft(granted.page,'classmate-1'),w3=words.find(w=>w.id===d3.ids[0]);

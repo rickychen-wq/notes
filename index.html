@@ -69,7 +69,7 @@
   </section>
 
   <section id="currentMagazineWorkspace" hidden aria-label="本次段考內容">
-    <div class="section-head"><h2 class="section-title">本次段考 · 英文</h2><span class="caption">2 份單字</span></div>
+    <div class="section-head"><h2 class="section-title">本次段考 · 英文</h2><span class="caption">3 份單字</span></div>
     <div class="set-list">
       <article class="set-card enter enter-4" style="--set-color:var(--accent);--set-tint:var(--accent-wash)">
         <div class="set-card__top"><span class="set-card__tag"><i></i>英文雜誌</span><span class="set-card__glyph">U1–U3</span></div>
@@ -79,11 +79,18 @@
         <div class="set-card__actions"><a class="btn btn--primary" href="en-mag-202612-u1-3.html">開始複習</a><a class="btn" href="en-mag-202612-u1-3.html?tab=quiz">測驗</a></div>
       </article>
       <article class="set-card enter enter-5" style="--set-color:var(--word-phrase);--set-tint:rgba(47,100,151,.08)">
+        <div class="set-card__top"><span class="set-card__tag"><i></i>4500 單字 · 新</span><span class="set-card__glyph">13-1</span></div>
+        <h3>4500 · 13-1</h3>
+        <p>英文字彙字識⁺ Levels 3&amp;4，p.264–268。</p>
+        <div class="set-card__stats"><span>42 主單字</span><span>5 片語</span><span class="is-star" id="vocab131Starred" hidden>★ 0</span><span class="is-weak" id="vocab131Wrong" hidden>待複習 0</span></div>
+        <div class="set-card__actions"><a class="btn btn--primary" href="en-4500-202612.html?unit=13-1">開始複習</a><a class="btn" href="en-4500-202612.html?unit=13-1&amp;tab=quiz">測驗</a></div>
+      </article>
+      <article class="set-card enter enter-5" style="--set-color:var(--word-phrase);--set-tint:rgba(47,100,151,.08)">
         <div class="set-card__top"><span class="set-card__tag"><i></i>4500 單字</span><span class="set-card__glyph">12-2</span></div>
         <h3>4500 · 12-2</h3>
         <p>英文字彙字識⁺ Levels 3&amp;4，p.254–260。</p>
-        <div class="set-card__stats"><span>51 主單字</span><span>8 片語</span><span class="is-star" id="vocabStarred" hidden>★ 0</span><span class="is-weak" id="vocabWrong" hidden>待複習 0</span></div>
-        <div class="set-card__actions"><a class="btn btn--primary" href="en-4500-202612.html">開始複習</a><a class="btn" href="en-4500-202612.html?tab=quiz">測驗</a></div>
+        <div class="set-card__stats"><span>51 主單字</span><span>8 片語</span><span class="is-star" id="vocab122Starred" hidden>★ 0</span><span class="is-weak" id="vocab122Wrong" hidden>待複習 0</span></div>
+        <div class="set-card__actions"><a class="btn btn--primary" href="en-4500-202612.html?unit=12-2">開始複習</a><a class="btn" href="en-4500-202612.html?unit=12-2&amp;tab=quiz">測驗</a></div>
       </article>
     </div>
   </section>
@@ -126,6 +133,6 @@ document.getElementById('segTheme').addEventListener('click', function(e){
   var b=e.target.closest('button'); if(!b) return; nxSetTheme(b.dataset.v); });
 syncSeg();
 </script>
-<script type="module" src="home.js"></script>
+<script type="module" src="home.js?v=20261223"></script>
 </body>
 </html>

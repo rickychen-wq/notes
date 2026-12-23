@@ -8,6 +8,8 @@ export {makeGrader,phraseKey} from './vocab-grade.js';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KIND_LABELS={main:'主單字',reference:'參考字詞',phrase:'片語'};
+// 有兩種拼法的字（如 disk/disc）在卡片上用課本寫法顯示。
+const shown=item=>item.display||item.word;
 const posLabel=pos=>pos==='phr.'?'片語':pos==='v.'?'動詞':pos==='prep.'?'介系詞':basePosLabel(pos);
 const modeNames={choice:'選擇題','type-en':'中文 → 英文','type-cn':'英文 → 中文'};
 const modeRules={choice:'四個形近或易混淆的選項；選完不會自動跳題，看完解析再按下一題。','type-en':'忽略大小寫與多餘空白，但字母要拼對。題目會給字首與長度，方便分辨同義字。','type-cn':'寫出一個正確意思即可，接受常見同義說法與標點差異；沒收錄的合理答案可以自行改判。'};
@@ -65,7 +67,7 @@ export function startVocabPage(config){
       ?`${sensesHTML(item)}<details class="word-note"><summary>${ICONS.chevron}<span>用法與易錯處</span></summary><p>${esc(item.note)}</p></details>${meaningMode==='tap'?'<button type="button" class="word-hide" data-action="conceal">收起中文</button>':''}`
       :`<div class="word-pos">${posHTML(item)}</div><button type="button" class="reveal-word" data-action="reveal">點一下看中文</button>`;
     return `<article class="word-card${star?' is-starred':''}${weak?' is-weak':''}" data-kind="${item.kind}" data-id="${item.id}">
-      <div class="word-top"><div class="word-head"><span class="word-source">${esc(source(item))}</span><h2 class="word-title" lang="en">${esc(item.word)}</h2></div>
+      <div class="word-top"><div class="word-head"><span class="word-source">${esc(source(item))}</span><h2 class="word-title" lang="en">${esc(shown(item))}</h2></div>
       <div class="word-tools"><button type="button" class="word-tool" data-action="speak" aria-label="朗讀 ${esc(item.word)}" title="朗讀">${ICONS.speak}</button><button type="button" class="word-tool word-tool--star" data-action="star" aria-label="${star?'取消收藏':'收藏難字'} ${esc(item.word)}" aria-pressed="${star}">${ICONS.star}</button></div></div>
       ${(item.level||item.years?.length||weak)?`<div class="word-badges">${badgesHTML(item)}${weak?'<span class="badge badge--weak">待複習</span>':''}</div>`:''}
       ${body}</article>`;
@@ -139,7 +141,7 @@ export function startVocabPage(config){
     const percent=Math.round(run.index/run.ids.length*100);$('progressFill').style.width=percent+'%';$('progressBar').setAttribute('aria-valuenow',String(percent));
     $('questionLabel').textContent=`${config.setName} · ${item.unit} · ${KIND_LABELS[item.kind]} ${item.number}`;
     $('questionPos').innerHTML=posHTML(item);
-    $('questionPrompt').textContent=englishPrompt?item.word:item.meaning;$('questionPrompt').classList.toggle('is-chinese',!englishPrompt);
+    $('questionPrompt').textContent=englishPrompt?shown(item):item.meaning;$('questionPrompt').classList.toggle('is-chinese',!englishPrompt);
     $('questionPrompt').setAttribute('lang',englishPrompt?'en':'zh-Hant');
     $('questionHint').textContent=englishPrompt?'寫出一個正確的中文意思即可。':item.kind==='phrase'?`提示：${phraseSkeleton(item.word)}`:`字首 ${item.word[0]} · ${item.word.replace(/\s/g,'').length} 個字母`;
     $('questionOptions').hidden=!isChoice;$('answerForm').hidden=isChoice;
@@ -167,7 +169,7 @@ export function startVocabPage(config){
     $('typedAnswer').readOnly=true;$('typedAnswer').enterKeyHint='next';$('submitAnswer').disabled=true;
     $('questionOptions').querySelectorAll('button').forEach(button=>{button.disabled=true;button.classList.toggle('correct',button.dataset.choice===item.word);button.classList.toggle('incorrect',!answer.correct&&button.dataset.choice===answer.input);});
     const feedback=$('answerFeedback');feedback.className='feedback '+(answer.correct?'vok':'vno');feedback.hidden=false;
-    feedback.innerHTML=`<div class="feedback-head"><span class="feedback-icon" aria-hidden="true">${answer.correct?'✓':'!'}</span><h3>${answer.correct?(answer.manual?'已依你的判讀改為答對':'答對了'):'這個再記一下'}</h3></div><div class="correct-word" lang="en">${esc(item.word)}</div>${sensesHTML(item)}<p class="explanation">${esc(item.note)}</p>${!answer.correct&&!answer.skipped?`<p class="caption">你的答案：${esc(answer.input)}</p>`:''}${!answer.correct&&run.mode==='type-cn'&&!answer.skipped?'<p class="caption">系統比對的是整理好的同義說法；如果你的寫法意思相同，可以自行改判。</p><button type="button" class="btn btn--soft" id="acceptMeaning">意思正確，改判答對</button>':''}${answer.manual?'<p class="caption">這題會保留「自行改判」標記。</p>':''}`;
+    feedback.innerHTML=`<div class="feedback-head"><span class="feedback-icon" aria-hidden="true">${answer.correct?'✓':'!'}</span><h3>${answer.correct?(answer.manual?'已依你的判讀改為答對':'答對了'):'這個再記一下'}</h3></div><div class="correct-word" lang="en">${esc(shown(item))}</div>${sensesHTML(item)}<p class="explanation">${esc(item.note)}</p>${!answer.correct&&!answer.skipped?`<p class="caption">你的答案：${esc(answer.input)}</p>`:''}${!answer.correct&&run.mode==='type-cn'&&!answer.skipped?'<p class="caption">系統比對的是整理好的同義說法；如果你的寫法意思相同，可以自行改判。</p><button type="button" class="btn btn--soft" id="acceptMeaning">意思正確，改判答對</button>':''}${answer.manual?'<p class="caption">這題會保留「自行改判」標記。</p>':''}`;
     $('skipQuestion').hidden=true;$('nextQuestion').hidden=false;$('nextQuestion').textContent=run.index===run.ids.length-1?'查看結果 →':'下一題 →';
     $('quizDock').dataset.state='answered';
   }
@@ -191,7 +193,7 @@ export function startVocabPage(config){
     const minutes=Math.floor(durationSeconds/60),seconds=durationSeconds%60;
     $('resultStats').innerHTML=`<div><b>${summary.correct} / ${summary.total}</b><span>本次答對</span></div><div><b>${summary.total-summary.correct}</b><span>待加強</span></div><div><b>${minutes}:${String(seconds).padStart(2,'0')}</b><span>作答時間</span></div>`;
     $('retryWrong').hidden=summary.correct===summary.total;
-    $('resultAnswers').innerHTML=completed.answers.map((answer,index)=>{const item=byId.get(answer.id);return `<details class="answer-row ${answer.correct?'is-right':'is-wrong'}" ${answer.correct?'':'open'}><summary><span class="answer-mark" aria-hidden="true">${answer.correct?'✓':'✕'}</span><span class="answer-word" lang="en">${index+1}. ${esc(item.word)}</span><span class="answer-state">${answer.correct?'答對':'待複習'}${answer.manual?'（自行改判）':''}</span></summary><div class="answer-body"><small>${esc(item.unit)} · 第 ${item.number} ${item.kind==='phrase'?'組片語':'字'}　你的答案：${esc(answer.input)}</small>${sensesHTML(item)}<p>${esc(item.note)}</p></div></details>`;}).join('');
+    $('resultAnswers').innerHTML=completed.answers.map((answer,index)=>{const item=byId.get(answer.id);return `<details class="answer-row ${answer.correct?'is-right':'is-wrong'}" ${answer.correct?'':'open'}><summary><span class="answer-mark" aria-hidden="true">${answer.correct?'✓':'✕'}</span><span class="answer-word" lang="en">${index+1}. ${esc(shown(item))}</span><span class="answer-state">${answer.correct?'答對':'待複習'}${answer.manual?'（自行改判）':''}</span></summary><div class="answer-body"><small>${esc(item.unit)} · 第 ${item.number} ${item.kind==='phrase'?'組片語':'字'}　你的答案：${esc(answer.input)}</small>${sensesHTML(item)}<p>${esc(item.note)}</p></div></details>`;}).join('');
     const completedAtMs=Date.now(),id=config.attemptPrefix+(crypto.randomUUID?crypto.randomUUID():completedAtMs+'-'+Math.random().toString(36).slice(2));
     const record={id,pageId:config.pageId,pageTitle:document.title,subject:'english',period:config.period,score:summary.score,
       correctCount:summary.correct,totalQuestions:summary.total,durationSeconds,completedAtMs,path:location.pathname,

@@ -1,6 +1,6 @@
-// 本次段考 4500：英文字彙字識+ Levels 3&4，12-2（p.254–260），2026-12-16 掃描版逐字核對。
-// 主單字＝書上編號 1–51；片語＝書上「片」標示的 8 組。例句不轉錄，用法說明為自行整理。
-// 主單字列：[單字, '詞性|中文^詞性|中文', 用法說明, '形近干擾1|2|3', '可接受的其他中文', '等級', '大考年度']
+// 本次段考 4500：英文字彙字識+ Levels 3&4，12-2（p.254–260）、13-1（p.264–268），依課本照片核對。
+// 主單字＝書上編號的字；片語＝書上標「片」的字組。例句不轉錄，用法說明為自行整理。
+// 主單字列：[單字, '詞性|中文^詞性|中文', 用法說明, '形近干擾1|2|3', '可接受的其他中文', '等級', '大考年度', '卡片上顯示的寫法（可省略）']
 // 片語列：[片語, 中文, 用法說明, '干擾1|2|3', '可接受的其他中文', 頁碼, '其他可接受寫法']
 const SOURCE_UNITS = [
 {id:'12-2', title:'Levels 3&4 · 12-2', pages:[[254,11],[255,17],[256,24],[257,32],[258,39],[259,47],[260,51]], rows:[
@@ -65,6 +65,56 @@ const SOURCE_UNITS = [
 ['in revenge for sb./sth.','為……而報復','for 後接報復的原因；別和 in return for（作為回報）搞混。','in return for|in exchange for|in praise of','為了報復|為某事報仇|報復',258,''],
 ['revenge oneself on sb.','向某人報仇','oneself 要隨主詞改成 myself、himself 等；也可說 take revenge on sb.。','pride oneself on|help oneself to|devote oneself to','報仇|向某人報復|報復某人',258,''],
 ]},
+{id:'13-1', title:'Levels 3&4 · 13-1', pages:[[264,10],[265,20],[266,30],[267,37],[268,42]], rows:[
+['acid','n. [CU]|酸^adj.|酸性的；酸味的','形容詞同義 acidic；acid rain 酸雨。','avid|arid|candid','酸的|酸類|酸性物質','L4',''],
+['apron','n. [C]|圍裙','wear / put on an apron 穿圍裙；片語 be tied to one’s mother’s apron strings 受媽媽支配。','apricot|armor|patron','','L3',''],
+['arch','n. [C]|弓形物；拱門^vt. vi.|（使）成弓形','動詞同義 bend、curve，反義 straighten out；arch one’s back 拱起背。','march|ache|torch','拱形|弓形|拱|成弓形|彎成弓形|拱起','L4',''],
+['arms','n. [pl.]|武器','這個意思固定用複數（= weapons）；單數 arm 是「手臂」。','alms|farms|harms','兵器|軍火','L4',''],
+['ash','n. [U]|灰^n. [C]|骨灰；灰燼（用複數形）','菸灰等「灰」不可數；骨灰、灰燼用複數 ashes。ashtray 菸灰缸。','rash|dash|lash','灰燼|煙灰|菸灰','L3',''],
+['audio','adj.|聲音的','audio aids 聽力教具；相對的是 video（影像的）。audi- 和「聽」有關，如 audience 聽眾。','audit|radio|studio','音訊的|聽覺的|錄音的|音頻的','L4',''],
+['baggage','n. [U]|行李','不可數：a piece of baggage 一件行李。baggage 是美式用法，luggage 是英式用法。','bandage|cabbage|garbage','行囊','L3',''],
+['barrel','n. [C]|（酒或油）桶','a barrel of wine / oil 一桶酒／油；提水的水桶是 bucket。','barren|quarrel|burial','桶|桶子|木桶|酒桶|油桶|大桶','L3',''],
+['battery','n. [C]|電池','複數 batteries；charge a battery 替電池充電；The battery is dead. 電池沒電了。','battle|pottery|bakery','電瓶','L4',''],
+['bead','n. [C]|（有孔的）珠子^n. [C]|小滴','beads of sweat 汗珠；a string of beads 一串珠子。','bean|beard|bread','珠子|珠|水珠|汗珠|水滴','L3',''],
+['bin','n. [C]|垃圾箱；容器','a recycling bin 回收箱；同義 container。','pin|bun|ban','垃圾桶|回收箱|箱子','L4',''],
+['blade','n. [C]|刀刃；刀片','a razor blade 刮鬍刀片；a blade of grass 一片草葉。','blame|bleed|fade','刀鋒|刀身','L4',''],
+['bracelet','n. [C]|手鐲；手鍊','戴在手腕上的飾品；戴在脖子上的項鍊是 necklace。','bracket|necklace|brochure','手環','L4',''],
+['brick','n. [C]|磚','a brick wall 磚牆；be built with bricks 用磚塊蓋成。','brisk|trick|prick','磚塊|磚頭','L3',''],
+['broom','n. [C]|掃帚','sweep the floor with a broom 用掃帚掃地；別和 bloom（開花）、groom（新郎）搞混。','bloom|groom|brook','掃把','L4',''],
+['bucket','n. [C]|水桶','= pail；a bucket of water 一桶水；片語 a drop in the bucket 滄海一粟。','basket|blanket|bullet','桶子|桶|提桶','L3',''],
+['bulb','n. [C]|燈泡','常說 a light bulb；bulb 也可指植物的球莖。','bulk|bull|blur','電燈泡|球莖','L3',''],
+['bullet','n. [C]|子彈','a bullet wound 槍傷；片語 bite the bullet 咬緊牙關。','ballet|bulletin|bucket','槍彈','L3',''],
+['cable','n. [C]|電纜^n. [U]|電視有線傳輸系統','a power cable 電源線；cable TV 有線電視；cable news 有線新聞。','capable|stable|cradle','纜線|電線|電源線|纜繩|有線電視|有線電視系統','L3',''],
+['cane','n. [C]|手杖；竹杖；藤條','walk with a cane 拄拐杖走路；sugar cane 甘蔗。','lane|crane|cone','拐杖|枴杖|柺杖','L4',''],
+['cargo','n. [CU]|（運送的）貨物','= freight；load cargo onto a ship 裝貨上船；複數 cargoes 或 cargos。','embargo|carton|cigar','貨物|貨|船貨','L4',''],
+['carpet','n. [CU]|地毯^n. [C]|一層','a carpet of snow 一層雪；lay a carpet 鋪地毯。只鋪一小塊的地毯多用 rug。','carpenter|trumpet|target','地氈','L3',''],
+['cart','n. [C]|手推車；運貨馬車','a shopping cart 購物推車；別和 chart（圖表）搞混。','chart|cast|card','推車|購物車|馬車','L3',''],
+['cigarette','n. [C]|香煙','smoke a cigarette 抽菸；cigar 是「雪茄」。重音可在字尾或字首。','cigar|silhouette|etiquette','香菸|菸|煙|紙菸','L3',''],
+['clay','n. [CU]|陶土；黏土','be made out of clay 用陶土做成；片語 feet of clay 致命的弱點。','play|claw|clap','粘土','L3',''],
+['clothe','vt.|給……衣服穿','動詞；cloth 是「布」，clothes 是「衣服」。片語 clothe oneself in sth.（= be clothed in sth.）穿著……。','cloth|clothes|loathe','給某人衣服穿|給人衣服穿|提供衣物|供給衣物|為某人穿衣','L3',''],
+['cone','n. [C]|圓錐體；圓錐筒','a traffic cone 交通錐；an ice cream cone 冰淇淋甜筒。','bone|cane|clone','圓錐|錐體|交通錐|三角錐|甜筒','L3',''],
+['container','n. [C]|容器^n. [C]|貨櫃','動詞 contain 容納、包含；a container ship 貨櫃船。','contain|maintain|entertainer','貨櫃箱','L4','100 114'],
+['cooker','n. [C]|炊具','不是「廚師」！廚師是 cook；a rice cooker 電鍋。','cookie|cook|cracker','廚具|鍋具|烹調器具','L3',''],
+['copper','n. [U]|銅','不可數；a copper teapot 銅製茶壺。注意雙寫 p。','cooper|copier|pepper','紅銅','L4',''],
+['cord','n. [CU]|（一段）繩；索','= rope、string；a piece of cord 一段繩子。和 chord（和弦）同音，別拼錯。','cork|card|chord','繩|繩子|繩索|細繩','L4',''],
+['cotton','n. [CU]|棉布；棉花','cotton fabric 棉布；a cotton T-shirt 棉質 T 恤。','button|carton|rotten','棉','L3',''],
+['cushion','n. [C]|坐墊；墊子','放在沙發或椅子上墊著、靠著的；睡覺的枕頭是 pillow。','caution|fashion|custom','靠墊|抱枕|軟墊','L4',''],
+['device','n. [C]|儀器；設備','device 設計精巧的裝置；machine 泛指機器；gadget 實用的小巧裝置；appliance 尤指家電。動詞 devise 是「設計、發明」。','devise|advice|divide','裝置|器材','L4','104'],
+['disk','n. [C]|圓盤；盤狀物^n. [C]|磁碟；光碟','disk 和 disc 是同一個字的兩種拼法，測驗時兩種都算對。compact disc 就是 CD。','desk|dusk|risk','碟片|磁片|唱片|光碟片','L3','','disk/disc'],
+['drill','vt. vi.|鑽孔^vt. vi.|（尤指進行軍事）訓練；（為記憶而）反覆訓練或灌輸^n. [C]|鑽子；鑽孔機^n. [C]|（尤指軍事）操練；練習','drill 指集體、有規則地反覆練習；practice 指習慣性地定期做某事；exercise 指為鍛鍊身心而做的運動。','thrill|grill|dull','鑽|鑽洞|訓練|操練|反覆訓練|反覆練習|反覆灌輸|電鑽','L4','99 107'],
+['earphone','n. [C]|耳機（常用複數形）','常用複數：a pair of earphones 一副耳機；頭戴式的是 headphones。','microphone|earring|telephone','耳機|耳塞式耳機','L4',''],
+['explosive','n. [CU]|爆炸物；炸藥^adj.|爆炸（性）的','動詞 explode、名詞 explosion（爆炸）；an explosive temper 火爆脾氣。','explosion|expensive|exclusive','爆裂物|爆炸的|易爆的|火爆的','L4','102'],
+['faucet','n. [C]|水龍頭','= tap；turn on / off the faucet 打開／關掉水龍頭；leave the faucet running 讓水一直流。','facet|sauce|fault','龍頭','L3',''],
+['flashlight','n. [C]|手電筒','flash（閃光）+ light（燈）；英式用 torch。','highlight|flashback|spotlight','電筒','L3',''],
+['fossil','n. [C]|化石','a dinosaur fossil 恐龍化石；fossil fuels 化石燃料。注意雙寫 s。','facial|hostile|missile','','L4',''],
+['frame','n. [C]|骨架；結構^n. [C]|框架^vt.|給……裝框^vt.|陷害','名詞同義 framework、structure；a picture frame 相框；I’ve been framed! 我被陷害了！（= set up）','flame|fame|blame','架構|支架|相框|畫框|框|裝框|裱框|誣陷|栽贓','L4',''],
+], phrases:[
+['be tied to one’s mother’s apron strings','（形容男人）受媽媽支配、管束','apron strings 是圍裙的繫帶；像被綁在媽媽的圍裙帶上，形容不獨立。','be tied up with|be fit to be tied|be bound hand and foot','受媽媽支配|受媽媽管束|受媽媽支配管束|受母親支配|離不開媽媽|媽寶',264,'tied to one’s mother’s apron strings'],
+['a drop in the bucket/ocean','滄海一粟；杯水車薪','bucket 和 ocean 都可以用，寫其中一個就算對。形容數量少到微不足道。','a piece of cake|at the drop of a hat|a fish out of water','九牛一毛|微不足道',265,'a drop in the bucket|a drop in the ocean'],
+['bite the bullet','咬緊牙關','指面對艱難或不想做的事時，硬著頭皮去做。','bite the dust|beat around the bush|hit the books','硬著頭皮|硬著頭皮去做|咬牙苦撐|忍痛',265,''],
+['feet of clay','致命的弱點','= Achilles’ heel；多指受人景仰的人不為人知的弱點。','cold feet|feet on the ground|a heart of gold','致命弱點|致命傷|弱點',266,''],
+['clothe oneself in sth.','穿著……','= be clothed in sth.；oneself 要隨主詞改成 themselves、himself 等。','pride oneself on|involve oneself in|throw oneself into','穿著|穿上|穿著某物|身穿',266,'be clothed in sth.'],
+]},
 ];
 
 const splitList = value => String(value||'').split('|').map(item => item.trim()).filter(Boolean);
@@ -77,16 +127,16 @@ export const VOCAB_UNITS = SOURCE_UNITS.map(({id, title, pages, rows, phrases}) 
 
 export const SECOND_VOCAB = SOURCE_UNITS.flatMap(unit => [
   ...unit.rows.map((row, index) => {
-    const [word, rawSenses, note, distractors, aliases='', level='', years=''] = row;
+    const [word, rawSenses, note, distractors, aliases='', level='', years='', display=''] = row;
     const senses = rawSenses.split('^').map(value => { const [pos, meaning] = value.split('|'); return {pos, meaning}; });
-    return {id:`${unit.id}-${index+1}`, unit:unit.id, kind:'main', number:index+1, word, senses,
+    return {id:`${unit.id}-${index+1}`, unit:unit.id, kind:'main', number:index+1, word, display:display||word, senses,
       meaning:senses.map(s => s.meaning).join('；'), note, distractors:splitList(distractors), aliases:splitList(aliases),
       level:levelOf(level), years:years.split(/\s+/).filter(Boolean),
       page:unit.pages.find(([, last]) => index+1 <= last)[0]};
   }),
   ...unit.phrases.map((row, index) => {
     const [word, meaning, note, distractors, aliases='', page, forms=''] = row;
-    return {id:`${unit.id}-p${index+1}`, unit:unit.id, kind:'phrase', number:index+1, word,
+    return {id:`${unit.id}-p${index+1}`, unit:unit.id, kind:'phrase', number:index+1, word, display:word,
       senses:[{pos:'phr.', meaning}], meaning, note, distractors:splitList(distractors), aliases:splitList(aliases),
       forms:splitList(forms), level:'', years:[], page};
   })

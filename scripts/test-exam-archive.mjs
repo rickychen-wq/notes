@@ -90,7 +90,7 @@ try{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home fits '+width);
     }
     assert.equal(await page.evaluate(()=>window.NX_SESSION.contentAccess.mag202612),role==='admin');
-    assert.equal(await page.locator('a[href*="en-"]:visible').count(),role==='admin'?4:0,'only current entries (magazine + 4500)');
+    assert.equal(await page.locator('a[href*="en-"]:visible').count(),role==='admin'?6:0,'only current entries (magazine + 4500)');
     assert.equal(errors.length,0,errors.join('\n'));
     for(const file of archived){
       await page.goto(base+'/'+file+'?tab=quiz#old');
