@@ -8,6 +8,6 @@
     "validate": "node scripts/validate.mjs",
     "test:study": "node --experimental-vm-modules scripts/test-study-v2.mjs",
     "test:study:browser": "node scripts/test-study-v2-browser.mjs",
-    "test:current": "node scripts/test-mag-202612-browser.mjs && node scripts/test-4500-202612-browser.mjs"
+    "test:current": "node scripts/test-mag-202612-browser.mjs && node scripts/test-4500-202612-browser.mjs && node scripts/test-book-202612.mjs"
   }
 }

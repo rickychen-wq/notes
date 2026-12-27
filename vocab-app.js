@@ -29,6 +29,7 @@ function phraseSkeleton(word){
 }
 
 export function startVocabPage(config){
+  Object.assign(KIND_LABELS,config.kindLabels);
   let bank=[],units=[],byId=new Map(),store,session,activeTab='words',meaningMode='show',wordLetter='',quizMode='choice';
   let wordUnits=new Set(),quizUnits=new Set(),revealed=new Set(),run=null,composing=false,imeFinishedAt=0,toastTimer,confirmAction=null;
   const grade=makeGrader(config);
