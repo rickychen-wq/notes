@@ -1,5 +1,5 @@
-// 本次段考課本單字：Lesson 7 Bodies Speak Louder Than Words（p.181–188），依課本照片核對。
-// 主單字＝書上編號 1–23，加上同一格粗體的衍生字（編號標「衍生」）；補充字＝書上標「補充／同義／反義」的單字；片語＝書上的「搭配」與補充片語。
+// 本次段考課本單字：Lesson 7 Bodies Speak Louder Than Words（p.181–188）、Lesson 8 Elephant Abuse（p.204–210），依課本照片核對。
+// 主單字＝書上編號的字，加上同一格粗體的衍生字（編號標「衍生」）；補充字＝書上標「補充／同義／反義」的單字；片語＝書上的「搭配」與補充片語。
 // 例句不轉錄，用法說明為自行整理。
 // 主單字列：[編號, 單字, '詞性|中文^詞性|中文', 用法說明, '干擾1|2|3', '可接受的其他中文', 頁碼]
 // 補充字列：[單字, 詞性與中文, 用法說明, 干擾, 其他中文, 頁碼]
@@ -85,6 +85,79 @@ const SOURCE_UNITS = [
 ['interaction with','和……的互動','名詞用法；in their interactions with 在與……的互動中。','interaction to|interruption with|intersection to','和……互動|與……的互動|與……互動|互動|和某人的互動|與某人的互動',188,'interactions with'],
 ['fellow worker','同事','= colleague、co-worker。','follow worker|fellow work|yellow worker','工作夥伴|工作伙伴',188,''],
 ]},
+{id:'L8', title:'Lesson 8 · Elephant Abuse: The Thai Tourism Industry’s Dark Secret', pages:'204–210', rows:[
+['1','abuse','n. [U]|虐待^n. [U]|濫用^vt.|虐待','名詞字尾唸 [s]、動詞字尾唸 [z]；drug abuse 藥物濫用。','accuse|amuse|excuse','凌虐|施虐',204],
+['2','highlight','n. [C]|最精彩的部分^vt.|強調','動詞同義 emphasize；highlighter 是「螢光筆」。','flashlight|spotlight|headlight','亮點|最精彩的地方|精彩部分|凸顯|突顯',204],
+['3','economy','n. [C]|經濟','the economy recovers 經濟復甦；economics 是「經濟學」。','economics|ecology|autonomy','經濟體',204],
+['3a','economic','adj.|經濟上的；經濟學的','economic growth 經濟成長；別和 economical（節約的）搞混。','economical|ecological|academic','經濟的',205],
+['3b','economical','adj.|節約的；經濟實惠的','比 economic 多 -al，意思是「省錢、省資源」：economical on fuel 省油。','economic|ecological|identical','節省的|省錢的|划算的|節儉的',205],
+['4','demand','n. [U]|需求；要求^vt.|要求','demand to V 要求做……；demand that S (should) + 原形動詞。','command|remand|depend','需要|強烈要求',205],
+['5','illegally','adv.|非法地','illegal + -ly；il- 是否定字首。','legally|illogically|illegibly','違法地|不合法地',205],
+['5a','illegal','adj.|非法的','It is illegal to V. 做……是違法的；反義 legal。','legal|illegible|illogical','違法的|不合法的',205],
+['5b','legal','adj.|合法的^adj.|法律的','兩個意思：合法的（反義 illegal）、法律的（legal advice 法律建議）。','illegal|loyal|regal','法律上的',205],
+['6','lure','vt.|引誘^n. [S]|誘惑；吸引力','lure A into B 引誘 A 進入 B；動詞同義 tempt。','lurk|cure|pure','誘惑|吸引|誘騙',206],
+['7','herd','n. [C]|獸群','a herd of cattle 一群牛；和 heard（聽到）同音，別拼錯。','heard|hard|herb','牛群|牧群|一群',206],
+['8','brutal','adj.|殘暴的','a brutal attack 殘暴的攻擊；brute 是「殘暴者」。','brittle|neutral|mutual','殘忍的|殘酷的|野蠻的',206],
+['9','operator','n. [C]|經營者^n. [C]|總機；接線生','a tour operator 旅行社業者；動詞 operate。','opera|operation|orator','業者|操作員|操作者|接線員',207],
+['9a','operate','vi.|經營；營運','operate on sb. 是「替某人動手術」。','cooperate|opera|overrate','運作|操作|運轉',207],
+['9b','operation','n. [C]|營運；業務^n. [C]|手術','have an operation 動手術。','cooperation|operator|oppression','運作|操作|經營',207],
+['10','mercilessly','adv.|冷酷無情地；殘忍地','mercy（仁慈）+ -less（沒有）+ -ly。','mercifully|meaninglessly|carelessly','無情地|毫不留情地',207],
+['10a','merciless','adj.|冷酷無情的；殘忍的','反義 merciful（仁慈的）。','merciful|meaningless|mercenary','無情的|殘酷的',207],
+['10b','mercy','n. [U]|仁慈；慈悲','show no mercy 毫無仁慈；at the mercy of 任由……擺布。','merry|mercury|merit','憐憫|寬恕',207],
+['11','strike','vt.|打；擊^vt.|（強力）擊；撞^n. [U]|罷工','三態 strike–struck–struck，現在分詞 striking；be on strike 罷工中。','stroke|stride|strife','打擊|擊中|撞擊|撞上|強力擊',208],
+['12','commit','vt.|做出（錯事）；犯（罪）^vt.|承諾；保證','committed、committing 雙寫 t；commit a crime 犯罪；commit oneself to + N／V-ing 承諾……。','submit|commute|comment','犯罪|犯|犯下|做錯事|做出',208],
+['12a','commitment','n. [C]|承諾；保證','make a commitment to V 承諾做……；只有一個 t 接 -ment。','committee|commandment|compliment','許諾|投入',208],
+['13','obedient','adj.|服從的；順從的','be obedient to sb. 服從某人；動詞 obey；反義 disobedient。','obvious|observant|ingredient','聽話的|乖巧的|順服的',209],
+['13a','obedience','n. [U]|服從','in obedience to 順服……；反義 disobedience。','audience|experience|existence','順從|聽話|順服',209],
+['14','tame','vt.|馴服^adj.|馴服的','tame a wolf 馴服一匹狼；形容詞反義 wild。','lame|fame|tamper','馴養|馴化|溫馴的|溫順的',209],
+['15','vulnerable','adj.|脆弱的；容易受傷害的','be vulnerable to 易受……傷害的（to 後接名詞）。','valuable|venerable|variable','易受傷的|容易受傷的|易受傷害的|易受攻擊的',209],
+['16','permanent','adj.|永久的','a permanent tattoo 永久刺青；反義 temporary（暫時的）。','prominent|temporary|persistent','永遠的|永恆的|固定的',209],
+['17','adequate','adj.|充足的；足夠的','be adequate for 對……而言足夠；同義 sufficient；反義 inadequate。','accurate|delicate|advocate','充分的|適當的|夠的',210],
+['18','exhaustion','n. [U]|筋疲力盡','with exhaustion 因為筋疲力盡；同義 fatigue。','exhibition|explosion|extension','精疲力盡|精疲力竭|疲憊|疲倦',210],
+['18a','exhaust','vt.|使筋疲力盡','人用 exhausted（感到累的）、事用 exhausting（令人累的）。','exhibit|exalt|exist','使精疲力盡|使疲憊|筋疲力盡|耗盡|用盡',210],
+['19','complex','adj.|複雜的^n. [C]|情結','形容詞同義 complicated；an inferiority complex 自卑情結。','complete|compact|complexion','錯綜複雜的',210],
+['20','intelligent','adj.|聰明的；有才智的^adj.|有見地的','同義 bright、clever；別和 intelligible（可理解的）搞混。','intelligible|diligent|negligent','有見地|有智慧的|智能的',210],
+['20a','intelligence','n. [U]|智力；才智','artificial intelligence（AI）人工智慧。','diligence|negligence|intellectual','智慧|智能|聰明才智|情報',210],
+], references:[
+['highlighter','n. [C]|螢光筆','highlight + -er。','lighter|headlight|highland','',204],
+['tempt','vt.|引誘','lure（引誘）的同義字；名詞 temptation。','temper|attempt|contempt','誘惑|吸引',206],
+['brute','n. [C]|殘暴者','brutal 的名詞。','flute|brush|route','殘暴的人|野獸|禽獸',206],
+['obey','vt.|服從；順從','obedient、obedience 的動詞；反義 disobey。','oboe|abbey|okay','遵守|聽從',209],
+['tamer','n. [C]|馴獸師','tame + -er。','timer|tuner|teamer','馴服者',209],
+['temporary','adj.|暫時的','permanent 的反義字。','contemporary|temperate|primary','臨時的|短暫的',209],
+['sufficient','adj.|足夠的','adequate 的同義字。','efficient|significant|proficient','充足的|充分的',210],
+['fatigue','n. [U]|疲憊','exhaustion 的同義字；字尾 -gue 唸 [g]。','intrigue|fantasy|fragile','疲勞|疲倦|勞累',210],
+['bright','adj.|聰明的','intelligent 的同義字；也有「明亮的」的意思。','fright|blight|brief','明亮的',210],
+], phrases:[
+['suffer abuse','遭受虐待','過去式是 suffered（兩個 f）。','suffer amuse|offer abuse|suffer accuse','受到虐待|受虐',204,''],
+['the economy recovers','經濟復甦','recover 恢復。','the economy discovers|the economics recovers|the economy covers','經濟恢復|經濟復原',204,''],
+['sharing economy','共享經濟','例如共享單車。','sharing economics|sharp economy|shared economic','',204,''],
+['economic growth','經濟成長','growth 是 grow 的名詞；這裡用 economic，不是 economical。','economical growth|economy grow|economics growth','經濟增長',205,''],
+['satisfy the demand of sb.','滿足某人的需求','介系詞用 of；satisfy 的過去式是 satisfied。','satisfy the command of sb.|satisfy the demand on sb.|justify the demand of sb.','滿足需求|滿足某人需求|滿足……的需求',205,'satisfy the demands of sb.'],
+['on demand','一經要求','意思接近 on request。','in demand|on command|by demand','按要求|隨選|應要求',205,''],
+['demand to V','要求（做）……','to 後面接原形動詞。','demand Ving|command to V|depend to V','要求做|要求|要求做某事|要求去做',205,'demand to VR|demand to'],
+['legal advice','法律建議','advice 不可數，字尾是 -ce。','legal advise|loyal advice|legal device','法律諮詢|法律意見',206,''],
+['lure A into B','引誘 A 進入 B','into 也可接 V-ing：引誘某人去做……。','lure A onto B|cure A into B|lure A out of B','引誘進入|引誘A到B|引誘某人進入',206,'lure into'],
+['cannot resist the lure of sth.','無法抵擋某事物的誘惑','resist 抵擋；lure 在這裡是名詞。','cannot assist the lure of sth.|cannot resist the lure to sth.|cannot insist the lure of sth.','無法抵擋誘惑|無法抗拒某事物的誘惑|無法抗拒誘惑|無法抵擋……的誘惑',206,'can’t resist the lure of|can not resist the lure of|could not resist the lure of|couldn’t resist the lure of'],
+['herd of cattle/deer/elephants','牛群／鹿群／象群','寫其中一種就算對；cattle、deer 複數不加 s。','heard of cattle/deer/elephants|herb of cattle/deer/elephants|hard of cattle/deer/elephants','牛群|鹿群|象群|一群牛|一群鹿|一群大象',206,'herd of cattle|herd of deer|herd of elephants'],
+['herd instinct','群體（盲從）本能','跟著大家走的從眾心理。','herd distinct|heard instinct|herd extinct','群體本能|盲從本能|從眾本能|從眾心理|盲從',206,''],
+['show no mercy','毫無仁慈','過去式 showed no mercy。','show no merit|show not mercy|have no mercury','毫不留情|不留情|毫無慈悲|毫不仁慈',207,''],
+['mercy killing','安樂死','= euthanasia。','mercy killer|merry killing|mercury killing','',207,''],
+['strike A with B','以 B 打擊 A','過去式 struck。','strike A for B|stroke A by B|stick A with B','用B打A|以B打A|用B打擊A|用B擊打A',208,'strike with'],
+['strike a chord','引起共鳴','chord 是「和弦」，別寫成 cord（繩子）。','strike a cord|stroke a chord|strike a card','產生共鳴|共鳴',208,''],
+['be/go/come out on strike','罷工','be on strike 罷工中；go / come out on strike 發動罷工。','be/go/come out in strike|be/go/come out on stroke|be/go/come out of strike','舉行罷工|進行罷工|罷工中',208,'be on strike|go on strike|come out on strike|on strike'],
+['commit a criminal act','犯下一宗罪行','過去式 committed。','commit a criminal fact|submit a criminal act|commit a critical act','犯罪|犯下罪行|犯下一宗罪',208,''],
+['commit an offence','犯法','美式拼法 offense。','commit a defence|submit an offence|commit an office','犯罪|違法',208,'commit an offense'],
+['commit a robbery','犯搶劫罪','robbery 是 rob（搶劫）的名詞。','commit a robber|commit a rubbery|commit a burglary','搶劫|犯搶劫',208,''],
+['commit a fraud','犯詐欺罪','fraud 詐欺。','commit a fault|commit a flood|submit a fraud','詐欺|犯詐欺|詐騙',208,''],
+['commit oneself to N/V-ing','承諾或保證某事／會做……','to 是介系詞，後面接名詞或 V-ing，不接原形動詞。','submit oneself to N/V-ing|commit oneself for N/V-ing|commit oneself in N/V-ing','承諾|保證|承諾某事|保證某事|承諾做某事|承諾會做|保證會做',208,'commit oneself to'],
+['make a commitment to V','承諾（做）……','這裡的 to 後面接原形動詞，和 commit oneself to V-ing 不同。','make a committee to V|take a commitment to V|make a comment to V','承諾做|承諾|承諾做某事|承諾去做',208,'make a commitment to VR|make a commitment to'],
+['be obedient to sb.','服從某人的','介系詞用 to。','be obedient for sb.|be obvious to sb.|be observant to sb.','服從某人|聽某人的話|順從某人|服從……',209,'obedient to sb.'],
+['in obedience to','順服……','act in obedience to the law 依法行事。','in obedient to|on obedience to|in audience to','順服|服從|遵從|順從',209,''],
+['be vulnerable to','易受……傷害的','to 是介系詞，後接名詞。','be vulnerable for|be valuable to|be venerable to','易受傷害的|容易受到……傷害|易受……傷害|容易受……傷害',209,'vulnerable to'],
+['be adequate for','對……而言足夠','介系詞用 for。','be adequate of|be accurate for|be delicate for','對……來說足夠|足夠|對……足夠',210,'adequate for'],
+['artificial intelligence','人工智慧','縮寫就是 AI。','artistic intelligence|artificial intelligent|official intelligence','AI|人工智能',210,''],
+]},
 ];
 
 const splitList = value => String(value||'').split('|').map(item => item.trim()).filter(Boolean);
@@ -100,7 +173,7 @@ export const SECOND_VOCAB = SOURCE_UNITS.flatMap(unit => {
   return [
     ...unit.rows.map(([no, word, raw, note, distractors, aliases, page]) => {
       const senses = parseSenses(raw);
-      return {...common, id:`${unit.id}-${no}`, kind:'main', number:no.replace('a',' 衍生'), word, display:word, senses,
+      return {...common, id:`${unit.id}-${no}`, kind:'main', number:no.replace(/[a-z]$/,' 衍生'), word, display:word, senses,
         meaning:joinMeanings(senses), note, distractors:splitList(distractors), aliases:splitList(aliases), page};
     }),
     ...unit.references.map(([word, raw, note, distractors, aliases, page], index) => {

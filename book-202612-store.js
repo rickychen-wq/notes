@@ -7,7 +7,7 @@ export class StudyStore{
   constructor(session,onStatus=()=>{}){
     this.session=session;this.onStatus=onStatus;
     this.prefix='nx:book-202612:'+session.user.uid+':';
-    this.pending=Object.fromEntries(Object.entries(asObject(this.read('pending',{}))).filter(([key,value])=>/^book202612\.(starred|wrong)\.L\d-(?:\d+a?|[pr]\d+)$/.test(key)&&typeof value==='boolean'));
+    this.pending=Object.fromEntries(Object.entries(asObject(this.read('pending',{}))).filter(([key,value])=>/^book202612\.(starred|wrong)\.L\d-(?:\d+[ab]?|[pr]\d+)$/.test(key)&&typeof value==='boolean'));
     const outbox=this.read('outbox',[]);this.attempts=Array.isArray(outbox)?outbox.filter(a=>a&&typeof a.id==='string'&&/^m3b-[\w-]+$/.test(a.id)&&Number.isFinite(a.completedAtMs)):[];
     const cached=asObject(this.read('state',{})),cloud=asObject(session.profile.book202612);
     this.state={starred:{...asObject(cloud.starred)},wrong:{...asObject(cloud.wrong)}};
@@ -21,7 +21,7 @@ export class StudyStore{
   read(key,fallback){try{return JSON.parse(localStorage.getItem(this.prefix+key))??fallback;}catch{return fallback;}}
   write(key,value){try{localStorage.setItem(this.prefix+key,JSON.stringify(value));return true;}catch{this.localSaveFailed=true;this.onStatus('這個瀏覽器無法保存暫存，請保持頁面開啟直到同步完成。','error');return false;}}
   set(kind,id,value){
-    if(!['starred','wrong'].includes(kind)||!/^L\d-(?:\d+a?|[pr]\d+)$/.test(id))return;
+    if(!['starred','wrong'].includes(kind)||!/^L\d-(?:\d+[ab]?|[pr]\d+)$/.test(id))return;
     this.state[kind][id]=value;this.pending[`book202612.${kind}.${id}`]=value;
     this.write('state',this.state);this.write('pending',this.pending);
     clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),700);
