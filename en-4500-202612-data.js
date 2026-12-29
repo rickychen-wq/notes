@@ -1,4 +1,4 @@
-// 本次段考 4500：英文字彙字識+ Levels 3&4，12-2（p.254–260）、13-1（p.264–268），依課本照片核對。
+// 本次段考 4500：英文字彙字識+ Levels 3&4，12-2（p.254–260）、13-1（p.264–268）、13-2（p.270–274），依課本照片核對。
 // 主單字＝書上編號的字；片語＝書上標「片」的字組。例句不轉錄，用法說明為自行整理。
 // 主單字列：[單字, '詞性|中文^詞性|中文', 用法說明, '形近干擾1|2|3', '可接受的其他中文', '等級', '大考年度', '卡片上顯示的寫法（可省略）']
 // 片語列：[片語, 中文, 用法說明, '干擾1|2|3', '可接受的其他中文', 頁碼, '其他可接受寫法']
@@ -114,6 +114,49 @@ const SOURCE_UNITS = [
 ['bite the bullet','咬緊牙關','指面對艱難或不想做的事時，硬著頭皮去做。','bite the dust|beat around the bush|hit the books','硬著頭皮|硬著頭皮去做|咬牙苦撐|忍痛',265,''],
 ['feet of clay','致命的弱點','= Achilles’ heel；多指受人景仰的人不為人知的弱點。','cold feet|feet on the ground|a heart of gold','致命弱點|致命傷|弱點',266,''],
 ['clothe oneself in sth.','穿著……','= be clothed in sth.；oneself 要隨主詞改成 themselves、himself 等。','pride oneself on|involve oneself in|throw oneself into','穿著|穿上|穿著某物|身穿',266,'be clothed in sth.'],
+]},
+{id:'13-2', title:'Levels 3&4 · 13-2', pages:[[270,7],[271,16],[272,27],[273,33],[274,37]], rows:[
+['fuel','n. [CU]|燃料^vt. vi.|為……加燃料^vt. vi.|助長','fossil fuels 化石燃料；fuel sb’s anger 讓某人更生氣；片語 add fuel to the flames 火上加油。','duel|feel|cruel','加燃料|加油|激起|刺激','L3',''],
+['goods','n. [pl.]|物品；商品','固定用複數，動詞也用複數；同義 merchandise；sporting goods 運動用品。','good|gods|goats','貨物|貨品|產品','L4',''],
+['gum','n. [U]|黏膠^n. [U]|口香糖^n. [C]|牙齦（常用複數形）','chew gum 嚼口香糖；一片口香糖是 a piece of gum；牙齦用複數 gums。','gun|gut|gym','牙齦|膠|膠水|牙肉','L3',''],
+['hammer','n. [C]|鐵鎚^vt. vi.|敲擊；捶打','動詞同義 bang、knock、strike；hammer a nail into the wall 把釘子敲進牆裡。','hamster|hamper|manner','鐵槌|鐵錘|鎚子|槌子|錘子|敲打|敲','L3',''],
+['handkerchief','n. [C]|手帕','中間的 d 不發音；口語說 hanky。拼字拆成 hand + kerchief。','handicraft|handcuff|mischief','手絹|手巾','L3',''],
+['hanger','n. [C]|衣架','hang（掛）+ -er；別和 hunger（飢餓）搞混。','hunger|anger|hangar','衣架子|掛衣架','L3',''],
+['hardware','n. [U]|五金製品^n. [U]|硬體','不可數；a hardware store 五金行；電腦「軟體」是 software。','hardship|software|warehouse','五金|五金用品|電腦硬體','L4',''],
+['helmet','n. [C]|頭盔；安全帽','wear a helmet 戴安全帽。','helper|hermit|hamlet','鋼盔','L3',''],
+['holder','n. [C]|支撐物^n. [C]|持有人；擁有者','a toothbrush holder 牙刷架；a ticket holder 持票人；「持有人」同義 owner。','folder|shoulder|elder','架子|支架|支撐架|持有者|所有人','L3',''],
+['hook','n. [C]|掛鉤^vt.|（用鉤子）鉤住；釣（魚）','hook a fish 釣到魚；片語 let / get sb. off the hook 讓某人脫身。','hood|hoof|honk','鉤子|鉤|掛勾|勾子|鉤住|勾住|釣魚|釣','L4',''],
+['horn','n. [C]|（牛或羊等動物的）角^n. [C]|（車輛的）喇叭','sound the horn 按喇叭；片語 lock horns with sb. 與某人爭論不休。','thorn|corn|harm','角|喇叭|汽車喇叭|號角|牛角','L3',''],
+['hose','n. [C]|水管；消防水帶^vt.|（用水管）沖','指可以彎的軟水管；埋在牆裡的硬管是 pipe。','nose|pose|hole','軟管|沖|沖洗|水帶','L4',''],
+['ingredient','n. [C]|材料；成分','ingredient 指食品、藥品的成分；element 基本要素；component 機器或系統的零件；constituent 組成整體的要素。','ingenious|gradient|incident','食材|原料|要素','L4','107'],
+['jar','n. [C]|（廣口）瓶子；罐子','a jar of jam 一罐果醬；窄口的瓶子是 bottle。','jaw|jam|bar','瓶子|瓶|罐|廣口瓶|玻璃罐','L3',''],
+['jewel','n. [C]|珠寶','= precious stone；jewel 可數，jewelry 不可數。','jury|jelly|towel','寶石','L3',''],
+['jewelry','n. [U]|珠寶首飾（總稱）','不可數：a piece of jewelry 一件首飾；英式拼法 jewellery 也算對。','jealousy|cavalry|fury','珠寶首飾|珠寶|首飾|飾品','L3',''],
+['junk','n. [U]|廢棄物；垃圾','= garbage、waste；junk food 垃圾食物；junk mail 垃圾郵件。','chunk|drunk|trunk','廢物|破爛|廢棄品','L3',''],
+['kettle','n. [C]|（燒水用的）水壺','put the kettle on 燒開水；別和 cattle（牛）搞混。','cattle|settle|nettle','水壺|熱水壺|燒水壺|茶壺','L4',''],
+['keyboard','n. [C]|鍵盤；琴鍵','key（鍵）+ board（板）。','keyhole|cardboard|skateboard','電子琴','L3',''],
+['kit','n. [C]|用具組；工具組','a first-aid kit 急救箱。','knit|kid|kite','工具箱|成套工具|成套用具|用具包','L3','110'],
+['knob','n. [C]|（圓形的）門把','開頭的 k 不發音；長條形的把手是 handle。','knot|knock|mob','門把|把手|門把手|圓形門把|旋鈕','L4',''],
+['lace','n. [C]|（鞋）帶（常用複數形）^n. [U]|花邊；蕾絲','tie one’s laces 綁鞋帶（= shoelaces）；當「蕾絲」時不可數。','lake|race|lane','鞋帶','L3',''],
+['ladder','n. [C]|梯子','climb up a ladder 爬梯子；別和 latter（後者）搞混。','leader|bladder|latter','梯|爬梯','L3',''],
+['lipstick','n. [CU]|口紅','lip（嘴唇）+ stick（棒）；wear lipstick 擦口紅。','chopstick|joystick|drumstick','唇膏','L4',''],
+['lock','vt.|上鎖^n. [C]|鎖','lock A to B 把 A 鎖在 B 上；反義 unlock；片語 lock horns with sb. 與某人爭論不休。','lick|luck|block','鎖上|鎖住|鎖起來','L3',''],
+['luggage','n. [U]|行李','不可數：a piece of luggage 一件行李；= baggage（美式常用）。注意兩個 g。','language|lodge|baggy','行囊','L3',''],
+['magnet','n. [C]|磁鐵^n. [C]|有吸引力的人或物','a magnet for tourists 吸引遊客的地方；形容詞 magnetic。','magnate|maggot|market','磁石|吸鐵|有吸引力的人|有吸引力的物|有吸引力的事物','L3',''],
+['manufacture','vt.|製造^n. [U]|製造','字首 man- 是「手」：manufacture 製造、manipulate 操縱、manuscript 手稿、manual 手冊。同義 make、produce；製造商 manufacturer。','manuscript|manipulate|manicure','生產|製作|大量製造','L4','94'],
+['marker','n. [C]|麥克筆','mark（做記號）+ -er。','market|maker|marble','馬克筆|奇異筆|記號筆','L3','114'],
+['medal','n. [C]|獎章；勳章','win a gold medal 贏得金牌；別和 metal（金屬）搞混。','metal|model|pedal','獎牌','L3','104 106'],
+['memorial','n. [C]|紀念碑；紀念物^adj.|紀念性的','名詞同義 monument；同字根：memorize 記住、memorable 難忘的、memory 回憶、memo 備忘錄。','memorize|memorable|material','紀念的|紀念館','L4',''],
+['microphone','n. [C]|麥克風','口語 mike，測驗時兩種都算對；micro-（微小）+ phone（聲音）。','microscope|microwave|megaphone','話筒','L3','104 106','microphone/mike'],
+['microscope','n. [C]|顯微鏡','micro-（微小）+ scope（看的器具）；telescope 是望遠鏡。under a microscope 在顯微鏡下。','microphone|telescope|microwave','','L4',''],
+['monument','n. [C]|紀念碑^n. [C]|（歷史）遺跡','「紀念碑」同義 memorial；ancient monuments 古代遺跡。','moment|document|movement','遺跡|歷史遺跡|古蹟|遺址','L4','103 109'],
+['napkin','n. [C]|餐巾；餐巾紙','a paper napkin 餐巾紙。','pumpkin|nappy|bumpkin','紙巾','L3',''],
+['obstacle','n. [C]|障礙物；阻礙','an obstacle to success 成功的阻礙；同義 barrier（屏障）、obstruction（路上的障礙物）、hindrance（妨礙的人或事）。','obstinate|spectacle|obscure','障礙|絆腳石|妨礙','L4','100 108'],
+['oval','adj.|橢圓形的；卵形的^n. [C]|橢圓形（物）；卵形（物）','= egg-shaped；an oval face 鵝蛋臉。','oven|over|rival','橢圓形|橢圓|卵形|橢圓的','L4',''],
+], phrases:[
+['add fuel to the flames','火上加油','= pour oil on the flames，也可說 add fuel to the fire。','add oil to the fuel|add fuel to the frames|pour water on the flames','煽風點火|使情況更糟',270,'add fuel to the fire|pour oil on the flames'],
+['let/get sb. off the hook','擺脫困境；脫身','let sb. off the hook 是「放過某人」；get sb. off the hook 是「幫某人脫身」。','let/get sb. on the hook|let/get sb. off the hood|let/get sb. out of the hook','脫離困境|放過某人|使某人脫身|讓某人脫身|擺脫麻煩',271,'let sb. off the hook|get sb. off the hook'],
+['lock horns with sb.','與某人爭論不休','想像兩頭牛的角卡在一起互頂。','lock hands with sb.|blow horns with sb.|lock horns on sb.','和某人爭論不休|爭論不休|與某人爭論|與某人爭吵',272,''],
 ]},
 ];
 

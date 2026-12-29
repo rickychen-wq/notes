@@ -1,5 +1,5 @@
-// 本次段考課本單字：Lesson 7 Bodies Speak Louder Than Words（p.181–188）、Lesson 8 Elephant Abuse（p.204–210），依課本照片核對。
-// 主單字＝書上編號的字，加上同一格粗體的衍生字（編號標「衍生」）；補充字＝書上標「補充／同義／反義」的單字；片語＝書上的「搭配」與補充片語。
+// 本次段考課本單字：Lesson 7 Bodies Speak Louder Than Words（p.181–188）、Lesson 8 Elephant Abuse（p.204–213），依課本照片核對。
+// 主單字＝書上編號的字，加上同一格粗體的衍生字（編號標「衍生」）；補充字＝書上標「補充／同義／反義」的單字；片語＝書上的「搭配」與補充片語；L8 只收 PART C 的六組（編號從 p101 起，不和舊的搭配片語混用）。
 // 例句不轉錄，用法說明為自行整理。
 // 主單字列：[編號, 單字, '詞性|中文^詞性|中文', 用法說明, '干擾1|2|3', '可接受的其他中文', 頁碼]
 // 補充字列：[單字, 詞性與中文, 用法說明, 干擾, 其他中文, 頁碼]
@@ -85,7 +85,7 @@ const SOURCE_UNITS = [
 ['interaction with','和……的互動','名詞用法；in their interactions with 在與……的互動中。','interaction to|interruption with|intersection to','和……互動|與……的互動|與……互動|互動|和某人的互動|與某人的互動',188,'interactions with'],
 ['fellow worker','同事','= colleague、co-worker。','follow worker|fellow work|yellow worker','工作夥伴|工作伙伴',188,''],
 ]},
-{id:'L8', title:'Lesson 8 · Elephant Abuse: The Thai Tourism Industry’s Dark Secret', pages:'204–210', rows:[
+{id:'L8', title:'Lesson 8 · Elephant Abuse: The Thai Tourism Industry’s Dark Secret', pages:'204–213', phraseIdBase:100, rows:[
 ['1','abuse','n. [U]|虐待^n. [U]|濫用^vt.|虐待','名詞字尾唸 [s]、動詞字尾唸 [z]；drug abuse 藥物濫用。','accuse|amuse|excuse','凌虐|施虐',204],
 ['2','highlight','n. [C]|最精彩的部分^vt.|強調','動詞同義 emphasize；highlighter 是「螢光筆」。','flashlight|spotlight|headlight','亮點|最精彩的地方|精彩部分|凸顯|突顯',204],
 ['3','economy','n. [C]|經濟','the economy recovers 經濟復甦；economics 是「經濟學」。','economics|ecology|autonomy','經濟體',204],
@@ -129,34 +129,12 @@ const SOURCE_UNITS = [
 ['fatigue','n. [U]|疲憊','exhaustion 的同義字；字尾 -gue 唸 [g]。','intrigue|fantasy|fragile','疲勞|疲倦|勞累',210],
 ['bright','adj.|聰明的','intelligent 的同義字；也有「明亮的」的意思。','fright|blight|brief','明亮的',210],
 ], phrases:[
-['suffer abuse','遭受虐待','過去式是 suffered（兩個 f）。','suffer amuse|offer abuse|suffer accuse','受到虐待|受虐',204,''],
-['the economy recovers','經濟復甦','recover 恢復。','the economy discovers|the economics recovers|the economy covers','經濟恢復|經濟復原',204,''],
-['sharing economy','共享經濟','例如共享單車。','sharing economics|sharp economy|shared economic','',204,''],
-['economic growth','經濟成長','growth 是 grow 的名詞；這裡用 economic，不是 economical。','economical growth|economy grow|economics growth','經濟增長',205,''],
-['satisfy the demand of sb.','滿足某人的需求','介系詞用 of；satisfy 的過去式是 satisfied。','satisfy the command of sb.|satisfy the demand on sb.|justify the demand of sb.','滿足需求|滿足某人需求|滿足……的需求',205,'satisfy the demands of sb.'],
-['on demand','一經要求','意思接近 on request。','in demand|on command|by demand','按要求|隨選|應要求',205,''],
-['demand to V','要求（做）……','to 後面接原形動詞。','demand Ving|command to V|depend to V','要求做|要求|要求做某事|要求去做',205,'demand to VR|demand to'],
-['legal advice','法律建議','advice 不可數，字尾是 -ce。','legal advise|loyal advice|legal device','法律諮詢|法律意見',206,''],
-['lure A into B','引誘 A 進入 B','into 也可接 V-ing：引誘某人去做……。','lure A onto B|cure A into B|lure A out of B','引誘進入|引誘A到B|引誘某人進入',206,'lure into'],
-['cannot resist the lure of sth.','無法抵擋某事物的誘惑','resist 抵擋；lure 在這裡是名詞。','cannot assist the lure of sth.|cannot resist the lure to sth.|cannot insist the lure of sth.','無法抵擋誘惑|無法抗拒某事物的誘惑|無法抗拒誘惑|無法抵擋……的誘惑',206,'can’t resist the lure of|can not resist the lure of|could not resist the lure of|couldn’t resist the lure of'],
-['herd of cattle/deer/elephants','牛群／鹿群／象群','寫其中一種就算對；cattle、deer 複數不加 s。','heard of cattle/deer/elephants|herb of cattle/deer/elephants|hard of cattle/deer/elephants','牛群|鹿群|象群|一群牛|一群鹿|一群大象',206,'herd of cattle|herd of deer|herd of elephants'],
-['herd instinct','群體（盲從）本能','跟著大家走的從眾心理。','herd distinct|heard instinct|herd extinct','群體本能|盲從本能|從眾本能|從眾心理|盲從',206,''],
-['show no mercy','毫無仁慈','過去式 showed no mercy。','show no merit|show not mercy|have no mercury','毫不留情|不留情|毫無慈悲|毫不仁慈',207,''],
-['mercy killing','安樂死','= euthanasia。','mercy killer|merry killing|mercury killing','',207,''],
-['strike A with B','以 B 打擊 A','過去式 struck。','strike A for B|stroke A by B|stick A with B','用B打A|以B打A|用B打擊A|用B擊打A',208,'strike with'],
-['strike a chord','引起共鳴','chord 是「和弦」，別寫成 cord（繩子）。','strike a cord|stroke a chord|strike a card','產生共鳴|共鳴',208,''],
-['be/go/come out on strike','罷工','be on strike 罷工中；go / come out on strike 發動罷工。','be/go/come out in strike|be/go/come out on stroke|be/go/come out of strike','舉行罷工|進行罷工|罷工中',208,'be on strike|go on strike|come out on strike|on strike'],
-['commit a criminal act','犯下一宗罪行','過去式 committed。','commit a criminal fact|submit a criminal act|commit a critical act','犯罪|犯下罪行|犯下一宗罪',208,''],
-['commit an offence','犯法','美式拼法 offense。','commit a defence|submit an offence|commit an office','犯罪|違法',208,'commit an offense'],
-['commit a robbery','犯搶劫罪','robbery 是 rob（搶劫）的名詞。','commit a robber|commit a rubbery|commit a burglary','搶劫|犯搶劫',208,''],
-['commit a fraud','犯詐欺罪','fraud 詐欺。','commit a fault|commit a flood|submit a fraud','詐欺|犯詐欺|詐騙',208,''],
-['commit oneself to N/V-ing','承諾或保證某事／會做……','to 是介系詞，後面接名詞或 V-ing，不接原形動詞。','submit oneself to N/V-ing|commit oneself for N/V-ing|commit oneself in N/V-ing','承諾|保證|承諾某事|保證某事|承諾做某事|承諾會做|保證會做',208,'commit oneself to'],
-['make a commitment to V','承諾（做）……','這裡的 to 後面接原形動詞，和 commit oneself to V-ing 不同。','make a committee to V|take a commitment to V|make a comment to V','承諾做|承諾|承諾做某事|承諾去做',208,'make a commitment to VR|make a commitment to'],
-['be obedient to sb.','服從某人的','介系詞用 to。','be obedient for sb.|be obvious to sb.|be observant to sb.','服從某人|聽某人的話|順從某人|服從……',209,'obedient to sb.'],
-['in obedience to','順服……','act in obedience to the law 依法行事。','in obedient to|on obedience to|in audience to','順服|服從|遵從|順從',209,''],
-['be vulnerable to','易受……傷害的','to 是介系詞，後接名詞。','be vulnerable for|be valuable to|be venerable to','易受傷害的|容易受到……傷害|易受……傷害|容易受……傷害',209,'vulnerable to'],
-['be adequate for','對……而言足夠','介系詞用 for。','be adequate of|be accurate for|be delicate for','對……來說足夠|足夠|對……足夠',210,'adequate for'],
-['artificial intelligence','人工智慧','縮寫就是 AI。','artistic intelligence|artificial intelligent|official intelligence','AI|人工智能',210,''],
+['lead to','導致；造成','主詞是原因、受詞是結果；to 是介系詞，後接 N／V-ing；過去式 led to。同義 cause、bring about、result in、give rise to、contribute to。','lead in|lend to|leave to','引起|招致',212,''],
+['what’s more','此外','轉折詞，說完一件事再補一件；同義 in addition、furthermore、moreover、on top of that。','what’s worse|what’s up|once more','而且|再者|另外|並且',212,''],
+['worse still','更糟的是','說完一件壞事，再說更糟的；同義 what’s worse；反義 better still、what’s better（更棒的是）。','better still|worth still|worse than','更慘的是|更糟糕的是',212,''],
+['deal with','解決；處理','三態 deal–dealt–dealt；deal with a problem 處理問題。','deal in|deal out|meal with','應付|對付|處理某事|解決問題',212,''],
+['take pleasure in','以……為樂；喜歡做……','後接 N／V-ing；pleasure 前可加形容詞：take great pleasure in。同義 be crazy about。','take pressure in|make pleasure of|take pleasure on','喜歡|喜歡做某事|樂於|享受|以做某事為樂|以某事為樂',213,''],
+['go about','做……；忙碌於……','後接 N／V-ing，表示開始做某事、忙著處理某事；go about one’s work 做自己的工作。','go above|go around|go without','開始做|開始做某事|著手做|忙於|忙著|忙著處理|四處活動',213,''],
 ]},
 ];
 
@@ -181,7 +159,7 @@ export const SECOND_VOCAB = SOURCE_UNITS.flatMap(unit => {
       return {...common, id:`${unit.id}-r${index+1}`, kind:'reference', number:index+1, word, display:word, senses,
         meaning:joinMeanings(senses), note, distractors:splitList(distractors), aliases:splitList(aliases), page};
     }),
-    ...unit.phrases.map(([word, meaning, note, distractors, aliases, page, forms], index) => ({...common, id:`${unit.id}-p${index+1}`, kind:'phrase',
+    ...unit.phrases.map(([word, meaning, note, distractors, aliases, page, forms], index) => ({...common, id:`${unit.id}-p${(unit.phraseIdBase||0)+index+1}`, kind:'phrase',
       number:index+1, word, display:word, senses:[{pos:'phr.', meaning}], meaning, note, distractors:splitList(distractors), aliases:splitList(aliases), forms:splitList(forms), page}))
   ];
 });

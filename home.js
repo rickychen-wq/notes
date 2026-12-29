@@ -29,11 +29,13 @@ async function start(){
   const canMagazine=isAdmin||session.contentAccess?.mag202612===true;
   document.getElementById('currentMagazineWorkspace').hidden=!canMagazine;
   document.getElementById('preparingPanel').hidden=canMagazine;
-  document.getElementById('homeLead').textContent=canMagazine?'英文已上線：課本 L7 和 L8、雜誌 U1～U3、4500 12\u20112 和 13\u20111，今天從哪一份開始？':'新的範圍與複習內容正在整理。';
+  document.getElementById('homeLead').textContent=canMagazine?'英文已上線：課本 L7～L8、雜誌 U1～U3、4500 12\u20112～13\u20112，今天從哪一份開始？':'新的範圍與複習內容正在整理。';
   const mag=session.profile.mag202612||{},vocab=session.profile.vocab202612||{},book=session.profile.book202612||{};
+  // L8 舊的搭配片語（p1–p28）已經下架，不算進數量。
+  for(const map of [book.starred,book.wrong])for(const key of Object.keys(map||{}))if(/^L8-p\d{1,2}$/.test(key))delete map[key];
   for(const unit of ['L7','L8']){showCount('book'+unit+'Starred','★',countTrue(book.starred,unit+'-'));showCount('book'+unit+'Wrong','待複習',countTrue(book.wrong,unit+'-'));}
   showCount('magStarred','★',countTrue(mag.starred));showCount('magWrong','待複習',countTrue(mag.wrong));
-  for(const unit of ['12-2','13-1']){const id='vocab'+unit.replace('-','');showCount(id+'Starred','★',countTrue(vocab.starred,unit+'-'));showCount(id+'Wrong','待複習',countTrue(vocab.wrong,unit+'-'));}
+  for(const unit of ['12-2','13-1','13-2']){const id='vocab'+unit.replace('-','');showCount(id+'Starred','★',countTrue(vocab.starred,unit+'-'));showCount(id+'Wrong','待複習',countTrue(vocab.wrong,unit+'-'));}
   if(session.preview){document.getElementById('homeSummary').textContent='最常讀英文 · 測驗平均 86%';document.getElementById('homeMetric').textContent='1 小時 18 分';return;}
   try{
     const stats=await getUserStats(session.user.uid,7);
